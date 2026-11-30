@@ -20,7 +20,253 @@ const projectUnitTerms = {
 };
 
 const planImages = {
-  sevana: {},
+  sevana: {
+    C110: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.22 PM (1).jpeg",
+    CG07: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.22 PM.jpeg",
+    AG08: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.23 PM (1).jpeg",
+    AG02: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.23 PM (2).jpeg",
+    C112: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.23 PM.jpeg",
+    CG03: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.24 PM (1).jpeg",
+    AG31: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.24 PM (2).jpeg",
+    C120: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.24 PM.jpeg",
+    CG09: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.25 PM (1).jpeg",
+    C108: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.25 PM (2).jpeg",
+    AG06: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.25 PM.jpeg",
+    CG15: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.26 PM (1).jpeg",
+    C118: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.26 PM (2).jpeg",
+    C124: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.26 PM (3).jpeg",
+    CG06: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.26 PM.jpeg",
+    C115: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.27 PM (1).jpeg",
+    AG13: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.27 PM (2).jpeg",
+    AG14: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.27 PM (3).jpeg",
+    C123: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.27 PM.jpeg",
+    AG29: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.28 PM (1).jpeg",
+    C113: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.28 PM (2).jpeg",
+    AG32: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.28 PM.jpeg",
+    C109: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.29 PM (1).jpeg",
+    C107: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.29 PM (2).jpeg",
+    CG19: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.29 PM.jpeg",
+    AG18: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.30 PM (1).jpeg",
+    C119: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.30 PM (2).jpeg",
+    AG23: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.30 PM.jpeg",
+    C404: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.31 PM (1).jpeg",
+    C104: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.31 PM (1).jpeg",
+    AG28: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.31 PM (2).jpeg",
+    CG14: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.31 PM.jpeg",
+    AG19: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.32 PM (1).jpeg",
+    AG01: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.32 PM.jpeg",
+    C406: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.33 PM.jpeg",
+    C106: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.33 PM.jpeg",
+    CG10: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.34 PM (1).jpeg",
+    AG30: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.34 PM (2).jpeg",
+    CG08: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.34 PM (3).jpeg",
+    C114: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.34 PM.jpeg",
+    AG03: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.35 PM (1).jpeg",
+    C117: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.35 PM.jpeg",
+    AG07: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.36 PM (1).jpeg",
+    CG17: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.36 PM.jpeg",
+    AG17: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.37 PM (1).jpeg",
+    AG22: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.37 PM.jpeg",
+    AG09: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.38 PM (1).jpeg",
+    C116: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.38 PM (2).jpeg",
+    CG04: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.38 PM.jpeg",
+    A212: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.39 PM (1).jpeg",
+    A112: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.39 PM (1).jpeg",
+    CG11: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.39 PM.jpeg",
+    A103: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.40 PM (1).jpeg",
+    A218: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.40 PM (2).jpeg",
+    A118: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.40 PM (2).jpeg",
+    A138: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.40 PM.jpeg",
+    A121: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.41 PM (1).jpeg",
+    A104: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.41 PM (2).jpeg",
+    A109: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.41 PM.jpeg",
+    B106: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.42 PM (1).jpeg",
+    B101: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.42 PM.jpeg",
+    A107: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.43 PM (1).jpeg",
+    B113: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.43 PM.jpeg",
+    A130: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.44 PM (1).jpeg",
+    A113: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.44 PM.jpeg",
+    B112: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.45 PM (1).jpeg",
+    A132: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.45 PM (2).jpeg",
+    A105: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.45 PM.jpeg",
+    A210: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.46 PM (1).jpeg",
+    A110: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.46 PM (1).jpeg",
+    B111: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.46 PM.jpeg",
+    A125: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.47 PM (1).jpeg",
+    A135: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.47 PM (2).jpeg",
+    A114: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.47 PM.jpeg",
+    A101: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.48 PM (1).jpeg",
+    B109: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.48 PM.jpeg",
+    A120: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.49 PM (1).jpeg",
+    A128: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.49 PM (2).jpeg",
+    A129: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.49 PM.jpeg",
+    A127: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.50 PM (1).jpeg",
+    B105: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.50 PM (2).jpeg",
+    A115: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.50 PM.jpeg",
+    A126: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.51 PM (1).jpeg",
+    B104: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.51 PM.jpeg",
+    A117: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.52 PM (1).jpeg",
+    B107: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.52 PM.jpeg",
+    A124: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.53 PM (1).jpeg",
+    A408: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.53 PM (2).jpeg",
+    A108: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.53 PM (2).jpeg",
+    A137: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.53 PM.jpeg",
+    B102: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.54 PM (1).jpeg",
+    B108: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.54 PM (2).jpeg",
+    A122: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.54 PM.jpeg",
+    A116: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.55 PM (1).jpeg",
+    A136: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.55 PM.jpeg",
+    B103: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.56 PM (1).jpeg",
+    A123: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.56 PM (2).jpeg",
+    B110: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.56 PM (3).jpeg",
+    A111: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.56 PM (4).jpeg",
+    A431: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.57 PM (1).jpeg",
+    A131: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.57 PM (1).jpeg",
+    A106: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.57 PM (2).jpeg",
+    A134: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.57 PM (3).jpeg",
+    A102: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.57 PM.jpeg",
+    A119: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.58 PM (1).jpeg",
+    A139: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.58 PM (2).jpeg",
+    A133: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.58 PM.jpeg",
+  },
+  solaria: {
+    G01: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.34 PM.jpeg",
+    G02: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.34 PM (1).jpeg",
+    G03: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.35 PM.jpeg",
+    G04: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.35 PM (1).jpeg",
+    G05: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.35 PM (2).jpeg",
+    G06: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.35 PM (3).jpeg",
+    G07: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.36 PM.jpeg",
+    G08: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.36 PM (1).jpeg",
+    G09: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.36 PM (2).jpeg",
+    G10: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.36 PM (3).jpeg",
+    G11: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.36 PM (4).jpeg",
+    G12: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.36 PM (5).jpeg",
+    G13: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.37 PM.jpeg",
+    G14: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.37 PM (1).jpeg",
+    G15: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.37 PM (2).jpeg",
+    G16: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.37 PM (3).jpeg",
+    G17: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.38 PM.jpeg",
+    G18: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.38 PM (1).jpeg",
+    G19: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.38 PM (2).jpeg",
+    G20: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.38 PM (3).jpeg",
+    G21: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.38 PM (4).jpeg",
+    G22: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM.jpeg",
+    G23: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM (1).jpeg",
+    G24: "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM (2).jpeg",
+    "101": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM (3).jpeg",
+    "201": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM (3).jpeg",
+    "301": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM (3).jpeg",
+    "401": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.39 PM (3).jpeg",
+    "102": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM.jpeg",
+    "202": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM.jpeg",
+    "302": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM.jpeg",
+    "402": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM.jpeg",
+    "103": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (1).jpeg",
+    "203": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (1).jpeg",
+    "303": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (1).jpeg",
+    "403": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (1).jpeg",
+    "104": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (2).jpeg",
+    "204": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (2).jpeg",
+    "304": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (2).jpeg",
+    "404": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (2).jpeg",
+    "105": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (3).jpeg",
+    "205": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (3).jpeg",
+    "305": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (3).jpeg",
+    "405": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.40 PM (3).jpeg",
+    "106": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM.jpeg",
+    "206": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM.jpeg",
+    "306": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM.jpeg",
+    "406": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM.jpeg",
+    "107": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (1).jpeg",
+    "207": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (1).jpeg",
+    "307": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (1).jpeg",
+    "407": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (1).jpeg",
+    "108": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (2).jpeg",
+    "208": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (2).jpeg",
+    "308": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (2).jpeg",
+    "408": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.41 PM (2).jpeg",
+    "109": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM.jpeg",
+    "209": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM.jpeg",
+    "309": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM.jpeg",
+    "409": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM.jpeg",
+    "110": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (1).jpeg",
+    "210": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (1).jpeg",
+    "310": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (1).jpeg",
+    "410": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (1).jpeg",
+    "111": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (2).jpeg",
+    "211": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (2).jpeg",
+    "311": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (2).jpeg",
+    "411": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (2).jpeg",
+    "112": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (3).jpeg",
+    "212": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (3).jpeg",
+    "312": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (3).jpeg",
+    "412": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.42 PM (3).jpeg",
+    "113": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM.jpeg",
+    "213": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM.jpeg",
+    "313": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM.jpeg",
+    "413": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM.jpeg",
+    "114": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (1).jpeg",
+    "214": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (1).jpeg",
+    "314": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (1).jpeg",
+    "414": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (1).jpeg",
+    "115": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (2).jpeg",
+    "215": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (2).jpeg",
+    "315": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (2).jpeg",
+    "415": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (2).jpeg",
+    "116": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (3).jpeg",
+    "216": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (3).jpeg",
+    "316": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (3).jpeg",
+    "416": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (3).jpeg",
+    "117": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (4).jpeg",
+    "217": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (4).jpeg",
+    "317": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (4).jpeg",
+    "417": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.43 PM (4).jpeg",
+    "118": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM.jpeg",
+    "218": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM.jpeg",
+    "318": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM.jpeg",
+    "418": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM.jpeg",
+    "119": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (1).jpeg",
+    "219": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (1).jpeg",
+    "319": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (1).jpeg",
+    "419": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (1).jpeg",
+    "120": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (2).jpeg",
+    "220": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (2).jpeg",
+    "320": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (2).jpeg",
+    "420": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (2).jpeg",
+    "121": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (3).jpeg",
+    "221": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (3).jpeg",
+    "321": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (3).jpeg",
+    "421": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (3).jpeg",
+    "122": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (4).jpeg",
+    "222": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (4).jpeg",
+    "322": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (4).jpeg",
+    "422": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (4).jpeg",
+    "123": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (5).jpeg",
+    "223": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (5).jpeg",
+    "323": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (5).jpeg",
+    "423": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.44 PM (5).jpeg",
+    "124": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM.jpeg",
+    "224": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM.jpeg",
+    "324": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM.jpeg",
+    "424": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM.jpeg",
+    "125": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (1).jpeg",
+    "225": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (1).jpeg",
+    "325": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (1).jpeg",
+    "425": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (1).jpeg",
+    "126": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (2).jpeg",
+    "226": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (2).jpeg",
+    "326": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (2).jpeg",
+    "426": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (2).jpeg",
+    "127": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (3).jpeg",
+    "227": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (3).jpeg",
+    "327": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (3).jpeg",
+    "427": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (3).jpeg",
+    "128": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (4).jpeg",
+    "228": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (4).jpeg",
+    "328": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (4).jpeg",
+    "428": "assets/solaria/WhatsApp Image 2026-11-24 at 4.25.45 PM (4).jpeg",
+  },
   karnak: {
     "101": "assets/karnak/101.jpg",
     "201": "assets/karnak/101.jpg",
@@ -91,6 +337,14 @@ const planImages = {
     G12: "assets/karnak/G12.jpg",
   },
   talia: {
+    B001: "assets/talia/B-01.jpg",
+    B002: "assets/talia/B-02.jpg",
+    B003: "assets/talia/B-03.jpg",
+    B004: "assets/talia/B-04.jpg",
+    B005: "assets/talia/B-05.jpg",
+    B006: "assets/talia/B-06.jpg",
+    B007: "assets/talia/B-07.jpg",
+    B008: "assets/talia/B-08.jpg",
     B01: "assets/talia/B-01.jpg",
     B02: "assets/talia/B-02.jpg",
     B03: "assets/talia/B-03.jpg",
@@ -99,6 +353,49 @@ const planImages = {
     B06: "assets/talia/B-06.jpg",
     B07: "assets/talia/B-07.jpg",
     B08: "assets/talia/B-08.jpg",
+    G1: "assets/talia/G-01.jpg",
+    G2: "assets/talia/G-02.jpg",
+    G3: "assets/talia/G-03.jpg",
+    G4: "assets/talia/G-04.jpg",
+    G5: "assets/talia/G-05.jpg",
+    G6: "assets/talia/G-06.jpg",
+    G7: "assets/talia/G-07.jpg",
+    "101": "assets/talia/101.jpg",
+    "201": "assets/talia/101.jpg",
+    "301": "assets/talia/101.jpg",
+    "401": "assets/talia/101.jpg",
+    "102": "assets/talia/102.jpg",
+    "202": "assets/talia/102.jpg",
+    "302": "assets/talia/102.jpg",
+    "402": "assets/talia/102.jpg",
+    "103": "assets/talia/103.jpg",
+    "203": "assets/talia/103.jpg",
+    "303": "assets/talia/103.jpg",
+    "403": "assets/talia/103.jpg",
+    "104": "assets/talia/104.jpg",
+    "204": "assets/talia/104.jpg",
+    "304": "assets/talia/104.jpg",
+    "404": "assets/talia/104.jpg",
+    "105": "assets/talia/105.jpg",
+    "205": "assets/talia/105.jpg",
+    "305": "assets/talia/105.jpg",
+    "405": "assets/talia/105.jpg",
+    "106": "assets/talia/106.jpg",
+    "206": "assets/talia/106.jpg",
+    "306": "assets/talia/106.jpg",
+    "406": "assets/talia/106.jpg",
+    "107": "assets/talia/107.jpg",
+    "207": "assets/talia/107.jpg",
+    "307": "assets/talia/107.jpg",
+    "407": "assets/talia/107.jpg",
+    "108": "assets/talia/108.jpg",
+    "208": "assets/talia/108.jpg",
+    "308": "assets/talia/108.jpg",
+    "408": "assets/talia/108.jpg",
+    "109": "assets/talia/109.jpg",
+    "209": "assets/talia/109.jpg",
+    "309": "assets/talia/109.jpg",
+    "409": "assets/talia/109.jpg",
   },
   "golden-home-2": {
     "101": "assets/golden-home-2/101.jpg",
@@ -154,27 +451,34 @@ const sevanaLayoutsByArea = {
   95: "assets/sevana-layouts/95-layout.jpg",
   139: "assets/sevana-layouts/139-layout.jpg",
 };
+const projectLayoutsByArea = {
+  "golden-home-1": {
+    90: "assets/golden-home-1/8c4fbfd3-c1d9-49b3-ac5e-59d136ff133f.jpg",
+    100: "assets/golden-home-1/9371389f-ff4b-4d0e-ac74-af892f2aa7dc.jpg",
+    120: "assets/golden-home-1/c64dff46-bc80-4728-9458-55c1641fab24.jpg",
+  },
+};
 const planImagesByArea = new Map();
+
+function normalizeUnitNumber(value) {
+  return String(value ?? "")
+    .replace(/[\s_-]+/g, "")
+    .toLocaleUpperCase("en");
+}
 
 function rebuildPlanLookups(projectList) {
   planImagesByArea.clear();
 
   for (const project of projectList) {
-    if (project.id === "sevana") {
-      planImages.sevana = {};
-      for (const unit of project.units) {
-        const imagePath = sevanaLayoutsByArea[Number(unit.area)];
-        if (imagePath) planImages.sevana[String(unit.number)] = imagePath;
-      }
-    }
-
     const projectImages = planImages[project.id];
     if (!projectImages) continue;
 
-    const unitsByNumber = new Map(project.units.map((unit) => [String(unit.number), unit]));
+    const unitsByNumber = new Map(
+      project.units.map((unit) => [normalizeUnitNumber(unit.number), unit]),
+    );
     const imagesByArea = new Map();
     for (const [unitNumber, imagePath] of Object.entries(projectImages)) {
-      const sourceUnit = unitsByNumber.get(unitNumber);
+      const sourceUnit = unitsByNumber.get(normalizeUnitNumber(unitNumber));
       if (!sourceUnit) {
         continue;
       }
@@ -188,10 +492,40 @@ function rebuildPlanLookups(projectList) {
     planImagesByArea.set(project.id, imagesByArea);
   }
 
+  const sevanaProject = projectList.find((project) => project.id === "sevana");
+  if (sevanaProject) {
+    const sevanaImagesByArea = planImagesByArea.get("sevana") || new Map();
+    for (const unit of sevanaProject.units) {
+      const directEntry = Object.entries(planImages.sevana || {}).find(
+        ([unitNumber]) => normalizeUnitNumber(unitNumber) === normalizeUnitNumber(unit.number),
+      );
+      const area = Number(unit.area);
+      if (directEntry && Number.isFinite(area) && area > 0) {
+        if (!sevanaImagesByArea.has(area)) {
+          sevanaImagesByArea.set(area, directEntry[1]);
+        }
+      }
+    }
+    planImagesByArea.set("sevana", sevanaImagesByArea);
+  }
+
+  for (const [projectId, layoutsByArea] of Object.entries(projectLayoutsByArea)) {
+    const existing = planImagesByArea.get(projectId) || new Map();
+    for (const [area, imagePath] of Object.entries(layoutsByArea)) {
+      const numericArea = Number(area);
+      if (!existing.has(numericArea)) existing.set(numericArea, imagePath);
+    }
+    planImagesByArea.set(projectId, existing);
+  }
+
   if (projectList.some((project) => project.id === "sevana")) {
-    const sevanaImagesByArea = new Map(
-      Object.entries(sevanaLayoutsByArea).map(([area, imagePath]) => [Number(area), imagePath]),
-    );
+    const sevanaImagesByArea = planImagesByArea.get("sevana") || new Map();
+    for (const [area, imagePath] of Object.entries(sevanaLayoutsByArea)) {
+      const numericArea = Number(area);
+      if (!sevanaImagesByArea.has(numericArea)) {
+        sevanaImagesByArea.set(numericArea, imagePath);
+      }
+    }
     planImagesByArea.set("sevana", sevanaImagesByArea);
   }
 }
@@ -250,10 +584,19 @@ const unitPlanAction = document.querySelector("#unit-plan-action");
 const unitDetailsAction = document.querySelector("#unit-details-action");
 const unitActionFeedback = document.querySelector("#unit-action-feedback");
 const unitMessagePreview = document.querySelector("#unit-message-preview");
+const unitSheetDialog = document.querySelector("#unit-sheet-dialog");
+const unitSheetImage = document.querySelector("#unit-sheet-image");
+const sheetShareStatus = document.querySelector("#sheet-share-status");
 let selectedProject = null;
 let activeUnit = null;
 let activePlanImagePath = null;
 let showAllUnits = false;
+let unitSheetBlob = null;
+let unitSheetUrl = null;
+let unitPdfBlob = null;
+let unitPdfUrl = null;
+let developerMode = false;
+const pendingStatusChanges = new Map();
 
 unitPlanImage.addEventListener("click", () => {
   if (unitPlanImage.hidden) return;
@@ -353,6 +696,7 @@ function calculateUnitPayment(unit, paymentPlan) {
     installmentCount,
     installmentBalance,
     installmentAmount: installmentBalance / installmentCount,
+    monthlyInstallment: installmentBalance / (years * 12),
   };
 }
 
@@ -560,7 +904,49 @@ function selectProject(project) {
 }
 
 function isAvailableUnit(unit) {
-  return unit.status === "متاحة";
+  return getEffectiveUnitStatus(unit) === "متاحة";
+}
+
+function getEffectiveUnitStatus(unit) {
+  return pendingStatusChanges.get(unit)?.status || unit.status;
+}
+
+function updateDeveloperStatusToolbar() {
+  const toolbar = document.querySelector("#developer-status-toolbar");
+  const count = pendingStatusChanges.size;
+  toolbar.hidden = !developerMode;
+  document.querySelector("#developer-change-count").textContent =
+    count === 0 ? "0 تعديلات" : `${formatNumber(count)} ${count === 1 ? "تعديل" : "تعديلات"}`;
+  document.querySelector("#developer-save-button").disabled = count === 0;
+}
+
+function setDeveloperStatusFeedback(message, isError = false) {
+  const feedback = document.querySelector("#developer-status-feedback");
+  feedback.textContent = message;
+  feedback.dataset.state = isError ? "error" : "success";
+  feedback.hidden = false;
+}
+
+function enterDeveloperMode() {
+  developerMode = true;
+  document.querySelector("#admin-open-button").classList.add("is-developer-mode");
+  document.querySelector("#admin-open-button").title = "المحرر وضع التعديل السريع";
+  document.querySelector("#developer-open-button").classList.add("is-active");
+  document.querySelector("#developer-open-button").title = "وضع المطور مفعل";
+  updateDeveloperStatusToolbar();
+  if (selectedProject) renderUnits();
+}
+
+function exitDeveloperMode() {
+  pendingStatusChanges.clear();
+  developerMode = false;
+  document.querySelector("#admin-open-button").classList.remove("is-developer-mode");
+  document.querySelector("#admin-open-button").title = "لوحة التحكم";
+  document.querySelector("#developer-open-button").classList.remove("is-active");
+  document.querySelector("#developer-open-button").title = "فتح وضع المطور";
+  document.querySelector("#developer-status-feedback").hidden = true;
+  updateDeveloperStatusToolbar();
+  if (selectedProject) renderUnits();
 }
 
 function renderUnitModeControls() {
@@ -578,9 +964,10 @@ function renderUnitModeControls() {
 }
 
 function createUnitCard(unit) {
-  const card = document.createElement("button");
+  const card = document.createElement("div");
   card.className = "unit-card";
-  card.type = "button";
+  card.setAttribute("role", "button");
+  card.tabIndex = 0;
   card.setAttribute("aria-label", `عرض تفاصيل الوحدة ${unit.number} في ${selectedProject.name}`);
 
   const top = document.createElement("span");
@@ -594,9 +981,32 @@ function createUnitCard(unit) {
   type.textContent = unit.type || "النوع غير موضح";
   nameGroup.append(number, type);
 
-  const status = document.createElement("span");
-  status.className = `status-pill ${statusClassNames[unit.status] || ""}`;
-  status.textContent = unit.status || "الحالة غير موضحة";
+  const effectiveStatus = getEffectiveUnitStatus(unit);
+  const status = document.createElement(developerMode && ["متاحة", "محجوزة"].includes(effectiveStatus) ? "button" : "span");
+  status.className = `status-pill ${statusClassNames[effectiveStatus] || ""}${developerMode ? " status-edit-button" : ""}`;
+  status.textContent = effectiveStatus || "الحالة غير موضحة";
+  if (developerMode && ["متاحة", "محجوزة"].includes(effectiveStatus)) {
+    status.type = "button";
+    status.title = effectiveStatus === "متاحة" ? "تحويل إلى محجوزة" : "إرجاع إلى متاحة";
+    status.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const currentStatus = getEffectiveUnitStatus(unit);
+      const nextStatus = currentStatus === "متاحة" ? "محجوزة" : "متاحة";
+      if (nextStatus === unit.status) {
+        pendingStatusChanges.delete(unit);
+      } else {
+        pendingStatusChanges.set(unit, {
+          unit,
+          project: selectedProject,
+          originalStatus: unit.status,
+          status: nextStatus,
+        });
+      }
+      setDeveloperStatusFeedback("", false);
+      updateDeveloperStatusToolbar();
+      renderUnits();
+    });
+  }
   top.append(nameGroup, status);
 
   const meta = document.createElement("span");
@@ -620,6 +1030,13 @@ function createUnitCard(unit) {
 
   card.append(top, meta);
   card.addEventListener("click", () => openUnitDetails(unit));
+  card.addEventListener("keydown", (event) => {
+    if (event.target !== card) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openUnitDetails(unit);
+    }
+  });
   return card;
 }
 
@@ -627,7 +1044,7 @@ function renderUnits() {
   const grid = document.querySelector("#units-grid");
   const query = document.querySelector("#unit-search").value.trim().toLocaleLowerCase("ar");
   const matches = selectedProject.units.filter((unit) => {
-    const searchable = [unit.number, unit.building, unit.type, unit.view, unit.floor, unit.status, unit.area]
+    const searchable = [unit.number, unit.building, unit.type, unit.view, unit.floor, getEffectiveUnitStatus(unit), unit.area]
       .filter((value) => value !== undefined && value !== null)
       .join(" ")
       .toLocaleLowerCase("ar");
@@ -682,7 +1099,13 @@ function addFact(label, value, isPrice = false) {
 
 function getUnitPlanImage(project, unit) {
   const projectImages = planImages[project.id];
-  const directPath = projectImages?.[String(unit.number)];
+  const normalizedNumber = normalizeUnitNumber(unit.number);
+  const directEntry = projectImages
+    ? Object.entries(projectImages).find(
+        ([unitNumber]) => normalizeUnitNumber(unitNumber) === normalizedNumber,
+      )
+    : null;
+  const directPath = directEntry?.[1];
   if (directPath) return { path: directPath, reusedByArea: false };
 
   const area = Number(unit.area);
@@ -770,15 +1193,14 @@ function renderUnitPaymentDetails(target, project, unit) {
     unavailable.textContent = "تعذر حساب تفاصيل السداد؛ راجع سعر الوحدة وخطة المشروع المسجلة.";
     target.append(unavailable);
   } else {
-    const frequency = getInstallmentFrequency(summary.paymentsPerYear);
     const details = [
       [`مقدم الوحدة (${formatNumber(summary.downPaymentRate)}%)`, formatPrice(summary.downPaymentAmount)],
       [`سعر الكاش بعد خصم ${formatNumber(summary.cashDiscountRate)}%`, formatPrice(summary.cashPrice)],
       [`قيمة خصم الكاش (${formatNumber(summary.cashDiscountRate)}%)`, formatPrice(summary.cashDiscountAmount)],
       ["المتبقي للتقسيط بعد المقدم", formatPrice(summary.installmentBalance)],
       [
-        `القسط ${frequency} (${formatInstallmentCount(summary.installmentCount)})`,
-        formatPrice(summary.installmentAmount),
+        "القسط الشهري",
+        formatPrice(summary.monthlyInstallment),
       ],
       ["مدة السداد", formatYears(summary.years)],
     ];
@@ -800,10 +1222,6 @@ function renderUnitPaymentDetails(target, project, unit) {
       target.append(item);
     });
 
-    const note = document.createElement("p");
-    note.className = "payment-calculation-note";
-    note.textContent = "القسط تقديري ومقسّم بالتساوي حسب مدة وعدد الدفعات المسجلين؛ رسوم الصيانة معروضة منفصلة.";
-    target.append(note);
   }
 
   const delivery = document.createElement("div");
@@ -861,10 +1279,9 @@ function buildUnitMessage(project, unit) {
         `📉 *خصم الكاش (${formatNumber(summary.cashDiscountRate)}%):* ${formatPrice(summary.cashDiscountAmount)}`,
         `💰 *سعر الكاش بعد الخصم:* ${formatPrice(summary.cashPrice)}`,
         `🧾 *المتبقي للتقسيط بعد المقدم:* ${formatPrice(summary.installmentBalance)}`,
-        `📅 *الأقساط:* ${getInstallmentFrequency(summary.paymentsPerYear)} — ${formatInstallmentCount(summary.installmentCount)} × ${formatPrice(summary.installmentAmount)}`,
+        `📅 *القسط الشهري:* ${formatPrice(summary.monthlyInstallment)}`,
         `🛠️ *رسوم الصيانة (${formatNumber(summary.maintenanceRate)}%):* ${formatPrice(summary.maintenanceAmount)}`,
         `⏳ *مدة السداد:* ${formatYears(summary.years)}`,
-        "📌 *تنويه:* القسط تقديري ومقسّم بالتساوي حسب مدة وعدد الدفعات المسجلين؛ رسوم الصيانة معروضة منفصلة.",
       ]
     : ["⚠️ تعذر حساب تفاصيل السداد؛ راجع سعر الوحدة وخطة المشروع المسجلة."];
 
@@ -895,47 +1312,266 @@ function showUnitMessageForManualCopy(message) {
   unitMessagePreview.select();
 }
 
-async function shareUnitDetails() {
-  if (!selectedProject || !activeUnit) return;
+function isDefinedShareValue(value) {
+  if (value === undefined || value === null || value === "") return false;
+  const normalized = String(value).trim();
+  return ![
+    "غير محدد",
+    "غير محددة",
+    "غير موضح",
+    "غير موضحة",
+    "غير موضح في النص",
+    "غير موضحة في النص",
+    "غير محدد في النص",
+    "غير محددة في النص",
+    "غير متوفر",
+    "غير متوفر في البيانات المحلية",
+  ].includes(normalized);
+}
 
-  const message = buildUnitMessage(selectedProject, activeUnit);
-  let shareFailed = false;
-  if (typeof navigator.share === "function") {
+function loadSheetImage(src) {
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onload = () => resolve(image);
+    image.onerror = () => resolve(null);
+    image.src = src;
+  });
+}
+
+function drawSheetCard(context, x, y, width, height, label, value, goldValue = false) {
+  context.beginPath();
+  context.moveTo(x + 10, y);
+  context.arcTo(x + width, y, x + width, y + height, 10);
+  context.arcTo(x + width, y + height, x, y + height, 10);
+  context.arcTo(x, y + height, x, y, 10);
+  context.arcTo(x, y, x + width, y, 10);
+  context.closePath();
+  context.fillStyle = goldValue ? "rgba(211, 181, 116, 0.075)" : "rgba(255, 255, 255, 0.035)";
+  context.fill();
+  context.strokeStyle = goldValue ? "rgba(211, 181, 116, 0.22)" : "rgba(221, 211, 182, 0.16)";
+  context.stroke();
+  context.textAlign = "center";
+  context.fillStyle = "#9fa79b";
+  context.font = "500 21px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.fillText(label, x + width / 2, y + 38);
+  context.fillStyle = goldValue ? "#d3b574" : "#f2f0e9";
+  fitSheetText(context, String(value), width - 24, 27, 18, "700");
+  context.fillText(value, x + width / 2, y + 80);
+}
+
+function fitSheetText(context, text, maxWidth, startSize, minimumSize, weight = "600") {
+  let size = startSize;
+  while (size > minimumSize) {
+    context.font = `${weight} ${size}px 'IBM Plex Sans Arabic', Tahoma, sans-serif`;
+    if (context.measureText(text).width <= maxWidth) break;
+    size -= 2;
+  }
+  return size;
+}
+
+async function createUnitShareSheet(project, unit) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 2400;
+  canvas.height = 1697;
+  const context = canvas.getContext("2d");
+  context.direction = "rtl";
+  context.fillStyle = "#0d1711";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+
+  const brandImage = await loadSheetImage("assets/brand/el-karma-mark.png");
+  const summary = calculateUnitPayment(unit, project.paymentPlan);
+
+  context.fillStyle = "#131f18";
+  context.fillRect(0, 0, canvas.width, 210);
+  context.fillStyle = "#d3b574";
+  context.fillRect(70, 55, 8, 100);
+
+  if (brandImage) context.drawImage(brandImage, 110, 55, 115, 115);
+  context.textAlign = "left";
+  context.fillStyle = "#f2f0e9";
+  context.font = "700 38px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.fillText("EL KARMA", 255, 103);
+  context.fillStyle = "#9fa79b";
+  context.font = "500 22px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.fillText("PROJECTS DIRECTORY", 255, 142);
+
+  context.textAlign = "right";
+  context.fillStyle = "#f2f0e9";
+  context.font = "700 58px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.fillText(`وحدة ${unit.number}`, 2330, 105);
+  context.fillStyle = "#d3b574";
+  context.font = "700 28px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  fitSheetText(context, project.name, 760, 28, 18, "700");
+  context.fillText(project.name, 2330, 150);
+  if (isDefinedShareValue(unit.status)) {
+    context.fillStyle = "#9fb091";
+    context.font = "600 20px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+    context.fillText(unit.status, 2330, 184);
+  }
+
+  const planBox = { x: 70, y: 250, width: 1050, height: 1235 };
+  context.fillStyle = "#f7f7f3";
+  context.beginPath();
+  context.roundRect(planBox.x, planBox.y, planBox.width, planBox.height, 18);
+  context.fill();
+  context.strokeStyle = "rgba(211, 181, 116, 0.55)";
+  context.lineWidth = 3;
+  context.stroke();
+
+  context.textAlign = "right";
+  context.fillStyle = "#d3b574";
+  context.font = "700 30px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.fillText("المخطط الهندسي", 1120, 230);
+
+  const planImage = activePlanImagePath ? await loadSheetImage(activePlanImagePath) : null;
+  if (planImage) {
+    const innerWidth = planBox.width - 70;
+    const innerHeight = planBox.height - 70;
+    const scale = Math.min(innerWidth / planImage.naturalWidth, innerHeight / planImage.naturalHeight);
+    const width = planImage.naturalWidth * scale;
+    const height = planImage.naturalHeight * scale;
+    context.drawImage(
+      planImage,
+      planBox.x + (planBox.width - width) / 2,
+      planBox.y + (planBox.height - height) / 2,
+      width,
+      height,
+    );
+  } else {
+    context.textAlign = "center";
+    context.fillStyle = "#7d887e";
+    context.font = "700 34px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+    context.fillText("المخطط غير متوفر", planBox.x + planBox.width / 2, planBox.y + planBox.height / 2);
+  }
+
+  context.textAlign = "right";
+  context.fillStyle = "#d3b574";
+  context.font = "700 30px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.fillText("بيانات الوحدة", 2330, 250);
+
+  const basicFacts = [
+    ["المشروع", project.name],
+    ["رقم الوحدة", unit.number],
+    ["الحالة", unit.status],
+    ["نوع الوحدة", isDefinedShareValue(unit.type) ? unit.type : null],
+    ["المساحة الإجمالية", Number.isFinite(Number(unit.area)) ? `${formatNumber(unit.area)} م²` : null],
+    ["المبنى", isDefinedShareValue(unit.building) ? unit.building : null],
+    ["الدور", isDefinedShareValue(unit.floor) ? unit.floor : null],
+    ["الإطلالة", isDefinedShareValue(unit.view) ? formatView(unit.view) : null],
+    ["سعر المتر", Number.isFinite(Number(unit.meterPrice)) ? formatPrice(unit.meterPrice) : null],
+    ["السعر قبل الخصم", summary ? formatPrice(summary.price) : null],
+  ].filter(([, value]) => isDefinedShareValue(value));
+
+  const cardWidth = 380;
+  const cardHeight = 118;
+  const cardGapX = 18;
+  const cardGapY = 14;
+  basicFacts.forEach(([label, value], index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    const cardRight = 2330 - column * (cardWidth + cardGapX);
+    const cardX = cardRight - cardWidth;
+    drawSheetCard(context, cardX, 278 + row * (cardHeight + cardGapY), cardWidth, cardHeight, label, value, label === "السعر قبل الخصم");
+  });
+
+  context.fillStyle = "#d3b574";
+  context.font = "700 30px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
+  context.textAlign = "right";
+  context.fillText("خطة السداد", 2330, 830);
+
+  const paymentFacts = summary ? [
+    ["المقدم", `${formatNumber(summary.downPaymentRate)}%`],
+    ["مقدم الوحدة", formatPrice(summary.downPaymentAmount)],
+    ["خصم الكاش", `${formatNumber(summary.cashDiscountRate)}%`],
+    ["سعر الكاش", formatPrice(summary.cashPrice)],
+    ["مدة السداد", formatYears(summary.years)],
+    ["القسط الشهري", formatPrice(summary.installmentBalance / (summary.years * 12))],
+    ["رسوم الصيانة", summary.maintenanceRate > 0 ? formatPrice(summary.maintenanceAmount) : null],
+    ["تاريخ التسليم", getProjectDeliveryDate(project)],
+  ].filter(([, value]) => isDefinedShareValue(value)) : [];
+
+  paymentFacts.forEach(([label, value], index) => {
+    const column = index % 3;
+    const row = Math.floor(index / 3);
+    const cardRight = 2330 - column * (380 + 18);
+    const cardX = cardRight - 380;
+    drawSheetCard(context, cardX, 858 + row * 132, 380, 118, label, value, true);
+  });
+
+  return canvas;
+}
+
+async function openUnitShareSheet() {
+  if (!selectedProject || !activeUnit) return;
+  sheetShareStatus.textContent = "";
+  const canvas = await createUnitShareSheet(selectedProject, activeUnit);
+  unitSheetBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png", 1));
+  if (!unitSheetBlob) {
+    sheetShareStatus.textContent = "تعذر إنشاء صورة الوحدة.";
+    unitSheetDialog.showModal();
+    return;
+  }
+  if (unitSheetUrl) URL.revokeObjectURL(unitSheetUrl);
+  unitSheetUrl = URL.createObjectURL(unitSheetBlob);
+  unitSheetImage.src = unitSheetUrl;
+  await createUnitPdf(canvas);
+  unitSheetDialog.showModal();
+}
+
+async function shareUnitDetails() {
+  await openUnitShareSheet();
+}
+
+async function createUnitPdf(canvas) {
+  if (!window.jspdf?.jsPDF) {
+    sheetShareStatus.textContent = "تعذر تحميل محرر PDF؛ استخدم تنزيل الصورة.";
+    return;
+  }
+  const pdf = new window.jspdf.jsPDF({
+    orientation: "landscape",
+    unit: "mm",
+    format: "a4",
+  });
+  const imageData = canvas.toDataURL("image/png", 1);
+  pdf.addImage(imageData, "PNG", 0, 0, 297, 210);
+  unitPdfBlob = pdf.output("blob");
+  if (unitPdfUrl) URL.revokeObjectURL(unitPdfUrl);
+  unitPdfUrl = URL.createObjectURL(unitPdfBlob);
+}
+
+function downloadUnitShareSheet() {
+  if (!unitPdfUrl || !activeUnit) return;
+  const safeNumber = String(activeUnit.number).replace(/[^a-z0-9_-]/gi, "-");
+  const link = document.createElement("a");
+  link.href = unitPdfUrl;
+  link.download = `${safeNumber}.pdf`;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  sheetShareStatus.textContent = `تم تجهيز ملف الوحدة ${safeNumber}.pdf للتنزيل.`;
+}
+
+async function shareUnitShareSheet() {
+  if (!unitPdfBlob || !selectedProject || !activeUnit) return;
+  const safeNumber = String(activeUnit.number).replace(/[^a-z0-9_-]/gi, "-");
+  const file = new File([unitPdfBlob], `${safeNumber}.pdf`, { type: "application/pdf" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try {
       await navigator.share({
-        title: `${selectedProject.name} · وحدة ${activeUnit.number}`,
-        text: message,
+        files: [file],
+        title: `تفاصيل وحدة ${activeUnit.number} - ${selectedProject.name}`,
       });
-      setUnitActionFeedback("تم فتح قائمة المشاركة.");
+      sheetShareStatus.textContent = "تم فتح المشاركة.";
       return;
     } catch (error) {
-      if (error.name === "AbortError") {
-        setUnitActionFeedback("تم إلغاء المشاركة.");
+      if (error?.name === "AbortError") {
+        sheetShareStatus.textContent = "تم إلغاء المشاركة.";
         return;
       }
-      shareFailed = true;
     }
   }
-
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-    try {
-      await navigator.clipboard.writeText(message);
-      setUnitActionFeedback(
-        shareFailed
-          ? "تعذرت المشاركة المباشرة؛ تم نسخ الرسالة. الصقها في التطبيق المطلوب."
-          : "تم نسخ الرسالة. الصقها في واتساب أو تطبيق المشاركة.",
-      );
-      return;
-    } catch (error) {
-      showUnitMessageForManualCopy(message);
-      const detail = error instanceof Error ? ` (${error.message})` : "";
-      setUnitActionFeedback(`تعذر النسخ التلقائي${detail}؛ الرسالة جاهزة للتحديد والنسخ أدناه.`, true);
-      return;
-    }
-  }
-
-  showUnitMessageForManualCopy(message);
-  setUnitActionFeedback("المشاركة والنسخ التلقائي غير متاحين؛ انسخ الرسالة المحددة أدناه.", true);
+  downloadUnitShareSheet();
+  sheetShareStatus.textContent = "المشاركة المباشرة غير مدعومة؛ تم تنزيل ملف PDF.";
 }
 
 function triggerUnitPlanDownload(url, filename) {
@@ -1038,7 +1674,37 @@ const adminUnitSelect = document.querySelector("#admin-unit-select");
 let editingProjectIndex = 0;
 let editingUnitIndex = 0;
 
-document.querySelector("#admin-open-button").addEventListener("click", () => adminDialog.showModal());
+document.querySelector("#admin-open-button").addEventListener("click", () => {
+  if (developerMode) {
+    openAdminEditor();
+  }
+  adminDialog.showModal();
+});
+document.querySelector("#developer-open-button").addEventListener("click", async () => {
+  if (developerMode) {
+    document.querySelector("#developer-status-toolbar").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/admin/status", { cache: "no-store" });
+    const status = await response.json();
+    if (response.ok && status.authorized) {
+      enterDeveloperMode();
+      if (selectedProject) {
+        document.querySelector("#developer-status-toolbar").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        openProjectPicker();
+      }
+      return;
+    }
+  } catch {}
+
+  adminLoginForm.hidden = false;
+  adminEditor.hidden = true;
+  adminDialog.showModal();
+  document.querySelector("#admin-password").focus();
+});
 document.querySelector("[data-close-admin]").addEventListener("click", () => adminDialog.close());
 closeDialogOnBackdrop(adminDialog);
 
@@ -1125,6 +1791,7 @@ adminLoginForm.addEventListener("submit", async (event) => {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "تعذر تسجيل الدخول.");
+    enterDeveloperMode();
     openAdminEditor();
   } catch (error) {
     feedback.textContent = error.message;
@@ -1315,7 +1982,46 @@ document.querySelector("#admin-logout").addEventListener("click", async () => {
   adminEditor.hidden = true;
   adminLoginForm.hidden = false;
   document.querySelector("#admin-password").value = "";
+  exitDeveloperMode();
 });
+
+async function saveDeveloperStatusChanges() {
+  if (pendingStatusChanges.size === 0) return;
+
+  const changes = [...pendingStatusChanges.values()];
+  changes.forEach(({ unit, status }) => {
+    unit.status = status;
+  });
+
+  try {
+    const response = await fetch("/api/admin/projects", {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(projects),
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "تعذر حفظ حالات الوحدات.");
+
+    pendingStatusChanges.clear();
+    window.COMPANY_PROJECTS = projects;
+    setDeveloperStatusFeedback("تم حفظ التعديلات على الموقع لجميع الزوار.");
+    updateDeveloperStatusToolbar();
+    if (selectedProject) {
+      renderUnitModeControls();
+      renderUnits();
+    }
+  } catch (error) {
+    changes.forEach(({ unit, originalStatus }) => {
+      unit.status = originalStatus;
+    });
+    setDeveloperStatusFeedback(error instanceof Error ? error.message : "تعذر حفظ حالات الوحدات.", true);
+    updateDeveloperStatusToolbar();
+    if (selectedProject) renderUnits();
+  }
+}
+
+document.querySelector("#developer-save-button").addEventListener("click", saveDeveloperStatusChanges);
+document.querySelector("#developer-exit-button").addEventListener("click", exitDeveloperMode);
 
 async function saveProjectsFromAdmin() {
   try {
@@ -1360,6 +2066,11 @@ document.querySelector("#unit-search").addEventListener("input", renderUnits);
 document.querySelector("#unit-sort").addEventListener("change", renderUnits);
 unitDetailsAction.addEventListener("click", shareUnitDetails);
 unitPlanAction.addEventListener("click", shareUnitPlan);
+document.querySelector("#download-unit-sheet").addEventListener("click", downloadUnitShareSheet);
+document.querySelector("#share-unit-sheet").addEventListener("click", shareUnitShareSheet);
+document.querySelectorAll("[data-close-unit-sheet]").forEach((button) => {
+  button.addEventListener("click", () => unitSheetDialog.close());
+});
 document.querySelector("#unit-mode-toggle").addEventListener("click", () => {
   showAllUnits = !showAllUnits;
   renderUnitModeControls();
@@ -1367,6 +2078,7 @@ document.querySelector("#unit-mode-toggle").addEventListener("click", () => {
 });
 closeDialogOnBackdrop(projectDialog);
 closeDialogOnBackdrop(unitDialog);
+closeDialogOnBackdrop(unitSheetDialog);
 
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {

@@ -2,13 +2,15 @@ services:
   - type: web
     name: el-karma-projects
     runtime: node
-    buildCommand: npm install
+    buildCommand: npm ci
     startCommand: npm start
     disk:
       name: el-karma-data
       mountPath: /var/data
       sizeGB: 1
     envVars:
+      - key: NODE_ENV
+        value: production
       - key: ADMIN_PASSWORD
         sync: false
       - key: DATA_FILE

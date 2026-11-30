@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <script src="node_modules/jspdf/dist/jspdf.umd.min.js" defer></script>
     <script src="data.js" defer></script>
     <script src="app.js" defer></script>
   </head>
@@ -24,6 +25,12 @@
         </a>
         <div class="header-actions">
           <span class="header-note"><i aria-hidden="true"></i> دليل مشروعات الشركة</span>
+          <button class="developer-open-button" id="developer-open-button" type="button" aria-label="فتح وضع المطور مباشرة" title="فتح وضع المطور">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13 2 4.5 13.2h6L10 22l9.5-12.2h-6L13 2Z"></path>
+            </svg>
+            <span>وضع المطور</span>
+          </button>
           <button class="admin-open-button" id="admin-open-button" type="button" aria-label="فتح لوحة التحكم" title="لوحة التحكم">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 20l4.1-1 9.95-9.95a2.12 2.12 0 0 0-3-3L5.1 16 4 20Z"></path>
@@ -80,6 +87,17 @@
                   <strong id="unit-mode-count">—</strong>
                 </button>
               </div>
+            </div>
+            <div class="developer-status-toolbar" id="developer-status-toolbar" hidden>
+              <div class="developer-status-summary">
+                <strong id="developer-change-count">0 تعديلات</strong>
+                <span>اضغط حالة الوحدة لتغييرها</span>
+              </div>
+              <div class="developer-status-actions">
+                <button class="developer-save-button" id="developer-save-button" type="button" disabled>حفظ التغييرات</button>
+                <button class="developer-exit-button" id="developer-exit-button" type="button">خروج من وضع التحرير</button>
+              </div>
+              <p class="developer-status-feedback" id="developer-status-feedback" role="status" hidden></p>
             </div>
             <div class="unit-search-row">
               <label class="unit-search">
@@ -144,6 +162,21 @@
       <p class="unit-action-feedback" id="unit-action-feedback" role="status" aria-live="polite" hidden></p>
       <textarea class="unit-message-preview" id="unit-message-preview" aria-label="رسالة الوحدة الجاهزة للنسخ" readonly hidden></textarea>
       <p class="dialog-disclaimer">بيانات المعاينة محلية وليست متصلة بمصدر الأسعار المباشر.</p>
+    </dialog>
+
+    <dialog class="dialog unit-sheet-dialog" id="unit-sheet-dialog" aria-labelledby="unit-sheet-title">
+      <div class="dialog-heading">
+        <div><p class="eyebrow">جاهزة للمشاركة</p><h2 id="unit-sheet-title">تفاصيل الوحدة</h2></div>
+        <button class="dialog-close" type="button" data-close-unit-sheet aria-label="إغلاق">×</button>
+      </div>
+      <div class="unit-sheet-preview">
+        <img id="unit-sheet-image" alt="معاينة تفاصيل الوحدة وخطة السداد">
+      </div>
+      <div class="sheet-actions">
+        <button class="sheet-action sheet-download" id="download-unit-sheet" type="button">تنزيل PDF</button>
+        <button class="sheet-action sheet-share" id="share-unit-sheet" type="button">مشاركة</button>
+      </div>
+      <p class="sheet-share-status" id="sheet-share-status" role="status" aria-live="polite"></p>
     </dialog>
 
     <dialog class="dialog admin-dialog" id="admin-dialog" aria-labelledby="admin-dialog-title">

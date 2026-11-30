@@ -7,7 +7,9 @@ const ExcelJS = require("exceljs");
 
 const root = __dirname;
 const dataFile = process.env.DATA_FILE || path.join(root, "data.json");
-const password = process.env.ADMIN_PASSWORD || "Elkarma2026";
+const isProduction = process.env.NODE_ENV === "production";
+const password = process.env.ADMIN_PASSWORD || (isProduction ? "" : "Elkarma2026");
+if (!password) throw new Error("ADMIN_PASSWORD must be set in production.");
 const port = Number(process.env.PORT || 3000);
 const sessions = new Map();
 
@@ -271,6 +273,11 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && url.pathname === "/api/projects") {
       send(res, 200, await readJson());
+      return;
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/admin/status") {
+      send(res, 200, { authorized: isAuthorized(req) });
       return;
     }
 

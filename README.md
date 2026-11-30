@@ -13,8 +13,8 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 - The header uses a local El Karma mark. CSS entrance and hover animations stay subtle and respect the device's `prefers-reduced-motion` setting.
 - Six quiet background cards cycle through every project name; each card drops out before the next name enters, and the cycle stops when reduced motion is requested.
 - The unit grid uses one column up to 480px, two from 481–900px, three from 901–1199px, and four from 1200px. Unit details switch to a single column through 900px, and short landscape viewports use a compact landing layout.
-- `data.js` is a minified local snapshot exported from `AI_PriceList/data.js` on 2026-11-23: 11 projects and 924 units, including the fields present in that source.
-- Loading and maintenance-deposit terms are maintained separately in `app.js`; current rates were received for Karma La Vida, Karnak, El Hijaz Hub, EL HADABA POINT, and Sevana. Sevana is not present in the current 11-project snapshot, so its rates will display only when that project is added to the source data.
+- `data.js` is a minified local snapshot refreshed from the latest project folders on 2026-11-29: 12 projects and 1489 units, including the fields available in each verified source.
+- Loading and maintenance-deposit terms are maintained separately in `app.js`; current rates were received for Karma La Vida, Karnak, El Hijaz Hub, EL HADABA POINT, and Sevana.
 - The directory is not connected to the CRM or a live price-list API. Verify local prices and availability before using the information externally.
 
 ## Verification
@@ -43,6 +43,8 @@ The original image mappings were checked against their project source, any visib
 
 Sevana uses exact-area reuse for repeated units across floors and unit blocks. The Layout folder PDFs are rendered into optimized JPG files inside `assets/sevana-layouts/` for 25, 49, 51, 52, 56, 59, 65, 70, 95, and 139 square meters. A single source mapping per area supplies the matching complete layout to every Sevana unit with that exact area, including units on repeated floors or in repeated unit blocks. Sevana areas 45, 50, 55, 60, and 110 remain unavailable until a confirmed matching layout PDF is provided.
 
+The newer `Layout2` batch adds 100 confirmed JPEG layouts inside `assets/sevana-layouts2/`. Exact unit-number mappings cover 107 unit references, and the original exact-area layout batch remains available as a fallback for repeated areas.
+
 ### Layout display
 
 Unit layouts keep their original aspect ratio and are classified from the image dimensions as portrait, square, or wide. Portrait plans are centered with a bounded height, wide plans use the available width, and square plans use a controlled centered width. Clicking or keyboard-activating the image opens a full-screen, `object-fit: contain` preview; this preserves the complete layout and prevents cropping or distortion.
@@ -62,7 +64,9 @@ Unit layouts keep their original aspect ratio and are classified from the image 
 - Open **لوحة التحكم**, enter the `ADMIN_PASSWORD` value, and edit project or unit fields.
 - Project and unit changes are written to `data.json` and returned by `GET /api/projects`, so every device receives the current server data.
 - The public website should be deployed with `npm start`, not as a plain static site, so the save APIs remain available.
-- Set `ADMIN_PASSWORD` in Render environment variables. Do not rely on the built-in fallback password.
+- Set a strong `ADMIN_PASSWORD` in Render environment variables. Production startup fails if it is missing; the local fallback password is never used in production.
 - For permanent data storage across Render restarts/deploys, mount a Render persistent disk and set `DATA_FILE` to a path inside that disk, for example `/var/data/el-karma-data.json`.
+- The configured 1 GB Render disk requires a paid web service and limits the service to one instance; confirm the plan before deploying.
+- Render deploys from the repository root with `npm ci` and `npm start`. The persistent disk preserves admin edits across deploys; after the first initialization, new Git versions of `data.json` do not overwrite the saved disk data.
 - Project editing now includes loading rate and maintenance-deposit rate in addition to payment-plan fields.
 - The admin panel can import a new project from `.xlsx`, `.xls`, `.csv`, or `.json`. Excel/CSV imports detect Arabic or English unit-number, area, type, view/floor, meter-price, total-price, and status columns. JSON imports accept a unit array or an object containing a `units` array.
