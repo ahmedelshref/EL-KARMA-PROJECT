@@ -591,10 +591,14 @@ let selectedProject = null;
 let activeUnit = null;
 let activePlanImagePath = null;
 let showAllUnits = false;
+const UNIT_PAGE_SIZE = 36;
+let unitRenderLimit = UNIT_PAGE_SIZE;
+let unitSearchTimer = null;
 let unitSheetBlob = null;
 let unitSheetUrl = null;
 let unitPdfBlob = null;
 let unitPdfUrl = null;
+let pdfLibraryPromise = null;
 let developerMode = false;
 const pendingStatusChanges = new Map();
 
@@ -891,6 +895,7 @@ function renderPaymentPlan(target, project, detailed = false) {
 function selectProject(project) {
   selectedProject = project;
   showAllUnits = false;
+  unitRenderLimit = UNIT_PAGE_SIZE;
   projectDialog.close();
   landingView.hidden = true;
   projectView.hidden = false;
@@ -1083,7 +1088,20 @@ function renderUnits() {
     grid.append(empty);
     return;
   }
-  matches.forEach((unit) => grid.append(createUnitCard(unit)));
+  const visibleMatches = matches.slice(0, unitRenderLimit);
+  visibleMatches.forEach((unit) => grid.append(createUnitCard(unit)));
+  if (visibleMatches.length < matches.length) {
+    const remaining = matches.length - visibleMatches.length;
+    const loadMoreButton = document.createElement("button");
+    loadMoreButton.type = "button";
+    loadMoreButton.className = "load-more-units";
+    loadMoreButton.textContent = `عرض ${formatNumber(Math.min(UNIT_PAGE_SIZE, remaining))} وحدة إضافية`;
+    loadMoreButton.addEventListener("click", () => {
+      unitRenderLimit += UNIT_PAGE_SIZE;
+      renderUnits();
+    });
+    grid.append(loadMoreButton);
+  }
 }
 
 function addFact(label, value, isPrice = false) {
@@ -1514,20 +1532,60 @@ async function openUnitShareSheet() {
   if (unitSheetUrl) URL.revokeObjectURL(unitSheetUrl);
   unitSheetUrl = URL.createObjectURL(unitSheetBlob);
   unitSheetImage.src = unitSheetUrl;
-  await createUnitPdf(canvas);
+  unitPdfBlob = null;
+  if (unitPdfUrl) {
+    URL.revokeObjectURL(unitPdfUrl);
+    unitPdfUrl = null;
+  }
+  const downloadButton = document.querySelector("#download-unit-sheet");
+  const shareButton = document.querySelector("#share-unit-sheet");
+  downloadButton.disabled = true;
+  shareButton.disabled = true;
   unitSheetDialog.showModal();
+  sheetShareStatus.textContent = "جارٍ تجهيز ملف المشاركة...";
+  try {
+    await createUnitPdf(canvas);
+    downloadButton.disabled = !unitPdfBlob;
+    shareButton.disabled = !unitPdfBlob;
+    sheetShareStatus.textContent = "";
+  } catch {
+    sheetShareStatus.textContent = "تعذر تحميل PDF؛ أغلق النافذة وحاول مرة أخرى.";
+  }
 }
 
 async function shareUnitDetails() {
   await openUnitShareSheet();
 }
 
+function loadJsPDF() {
+  if (window.jspdf?.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if (pdfLibraryPromise) return pdfLibraryPromise;
+
+  pdfLibraryPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = new URL("node_modules/jspdf/dist/jspdf.umd.min.js", window.location.href).href;
+    script.async = true;
+    script.onload = () => {
+      if (window.jspdf?.jsPDF) {
+        resolve(window.jspdf.jsPDF);
+      } else {
+        pdfLibraryPromise = null;
+        reject(new Error("PDF library did not initialize."));
+      }
+    };
+    script.onerror = () => {
+      pdfLibraryPromise = null;
+      reject(new Error("PDF library could not be loaded."));
+    };
+    document.head.append(script);
+  });
+
+  return pdfLibraryPromise;
+}
+
 async function createUnitPdf(canvas) {
-  if (!window.jspdf?.jsPDF) {
-    sheetShareStatus.textContent = "تعذر تحميل محرر PDF؛ استخدم تنزيل الصورة.";
-    return;
-  }
-  const pdf = new window.jspdf.jsPDF({
+  const JsPDF = await loadJsPDF();
+  const pdf = new JsPDF({
     orientation: "landscape",
     unit: "mm",
     format: "a4",
@@ -2062,8 +2120,15 @@ async function loadProjectsFromServer() {
 }
 
 loadProjectsFromServer();
-document.querySelector("#unit-search").addEventListener("input", renderUnits);
-document.querySelector("#unit-sort").addEventListener("change", renderUnits);
+document.querySelector("#unit-search").addEventListener("input", () => {
+  clearTimeout(unitSearchTimer);
+  unitRenderLimit = UNIT_PAGE_SIZE;
+  unitSearchTimer = setTimeout(renderUnits, 100);
+});
+document.querySelector("#unit-sort").addEventListener("change", () => {
+  unitRenderLimit = UNIT_PAGE_SIZE;
+  renderUnits();
+});
 unitDetailsAction.addEventListener("click", shareUnitDetails);
 unitPlanAction.addEventListener("click", shareUnitPlan);
 document.querySelector("#download-unit-sheet").addEventListener("click", downloadUnitShareSheet);
@@ -2073,6 +2138,7 @@ document.querySelectorAll("[data-close-unit-sheet]").forEach((button) => {
 });
 document.querySelector("#unit-mode-toggle").addEventListener("click", () => {
   showAllUnits = !showAllUnits;
+  unitRenderLimit = UNIT_PAGE_SIZE;
   renderUnitModeControls();
   renderUnits();
 });

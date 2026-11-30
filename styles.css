@@ -10,7 +10,7 @@
   --gold-soft: rgba(211, 181, 116, .14);
   --line: rgba(221, 211, 182, .16);
   --green: #879e7c;
-  font-family: "IBM Plex Sans Arabic", Tahoma, sans-serif;
+  font-family: system-ui, "Segoe UI", Tahoma, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -394,6 +394,8 @@ h1, h2, h3, p { margin-top: 0; }
 .unit-card-meta strong { display: block; overflow: hidden; margin-top: 3px; color: var(--ink); font-size: 11px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
 .unit-card-price { color: var(--gold) !important; }
 .empty-results { grid-column: 1 / -1; padding: 34px 16px; border: 1px dashed var(--line); border-radius: 5px; color: var(--muted); text-align: center; font-size: 12px; }
+.load-more-units { grid-column: 1 / -1; min-height: 44px; border: 1px solid rgba(211, 181, 116, .35); border-radius: 4px; background: var(--gold-soft); color: var(--gold); cursor: pointer; }
+.load-more-units:hover { background: rgba(211, 181, 116, .2); }
 .project-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 36px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted-dark); font-size: 9px; }
 
 @media (min-width: 1200px) {
@@ -792,4 +794,10 @@ h1, h2, h3, p { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .ambient { display: none; }
+  .orbit-card, .header-note i { animation: none; }
+  .dialog::backdrop { backdrop-filter: none; }
 }

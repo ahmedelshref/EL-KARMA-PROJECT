@@ -3,6 +3,7 @@ const fs = require("fs");
 const fsp = fs.promises;
 const path = require("path");
 const crypto = require("crypto");
+const zlib = require("zlib");
 const ExcelJS = require("exceljs");
 
 const root = __dirname;
@@ -25,14 +26,28 @@ const mimeTypes = {
   ".svg": "image/svg+xml",
 };
 
-function send(res, status, value, extraHeaders = {}) {
+const compressibleExtensions = new Set([".html", ".css", ".js", ".json", ".svg"]);
+
+function acceptsGzip(req) {
+  return (req.headers["accept-encoding"] || "").split(",").some((encoding) => {
+    const [name, ...parameters] = encoding.trim().split(";");
+    return (name === "gzip" || name === "*")
+      && !parameters.some((parameter) => /^q=0(?:\.0*)?$/i.test(parameter.trim()));
+  });
+}
+
+function send(res, status, value, extraHeaders = {}, req) {
   const body = typeof value === "string" ? value : JSON.stringify(value);
+  const variesByEncoding = Boolean(req) && Buffer.byteLength(body) >= 1024;
+  const compressed = variesByEncoding && acceptsGzip(req) ? zlib.gzipSync(body) : null;
   res.writeHead(status, {
     "Content-Type": typeof value === "string" ? "text/plain; charset=utf-8" : "application/json; charset=utf-8",
     "Cache-Control": "no-store",
+    ...(variesByEncoding ? { Vary: "Accept-Encoding" } : {}),
+    ...(compressed ? { "Content-Encoding": "gzip" } : {}),
     ...extraHeaders,
   });
-  res.end(body);
+  res.end(compressed || body);
 }
 
 function parseCookies(header = "") {
@@ -257,11 +272,31 @@ async function serveStatic(req, res) {
   try {
     const stat = await fsp.stat(filePath);
     if (!stat.isFile()) throw new Error("Not a file");
+    const extension = path.extname(filePath).toLowerCase();
+    const variesByEncoding = compressibleExtensions.has(extension) && stat.size >= 1024;
+    const etag = `W/"${stat.size.toString(16)}-${stat.mtimeMs.toString(16)}"`;
+    const requestEtags = (req.headers["if-none-match"] || "").split(",").map((value) => value.trim());
+    if (requestEtags.includes(etag) || requestEtags.includes("*")) {
+      res.writeHead(304, {
+        "Cache-Control": "no-cache",
+        ETag: etag,
+        ...(variesByEncoding ? { Vary: "Accept-Encoding" } : {}),
+      });
+      res.end();
+      return;
+    }
+
+    const compressed = variesByEncoding && acceptsGzip(req);
     res.writeHead(200, {
-      "Content-Type": mimeTypes[path.extname(filePath).toLowerCase()] || "application/octet-stream",
+      "Content-Type": mimeTypes[extension] || "application/octet-stream",
       "Cache-Control": "no-cache",
+      ETag: etag,
+      ...(variesByEncoding ? { Vary: "Accept-Encoding" } : {}),
+      ...(compressed ? { "Content-Encoding": "gzip" } : {}),
     });
-    fs.createReadStream(filePath).pipe(res);
+    const fileStream = fs.createReadStream(filePath);
+    if (compressed) fileStream.pipe(zlib.createGzip()).pipe(res);
+    else fileStream.pipe(res);
   } catch {
     send(res, 404, "Not found");
   }
@@ -272,7 +307,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, "http://localhost");
 
     if (req.method === "GET" && url.pathname === "/api/projects") {
-      send(res, 200, await readJson());
+      send(res, 200, await readJson(), {}, req);
       return;
     }
 

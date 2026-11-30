@@ -24,6 +24,12 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 - Default-available and show-all modes checked against the local status data.
 - Responsive layouts were checked from 320 × 568 phones through 2560 × 1440 displays, including landscape phones and short desktop viewports. No horizontal overflow or landing/header overlap appeared; grid thresholds were checked at 320, 568, 768, 1024, 1199, 1200, and 1920px. Project/unit dialogs stayed within the viewport and remained scrollable when needed.
 
+## Performance
+
+- Unit cards render in batches of 36; search and sorting keep the complete project data available without creating hundreds of cards at once.
+- JSON and text assets use gzip when supported and ETags for repeat visits. The PDF library loads only when a user opens the share sheet.
+- The interface uses local system fonts instead of waiting for a remote font service. Oversized plan JPEGs were resized to at most 2400 px and recompressed; all 297 assets now total about 59 MB.
+
 ## Plans and drawings
 
 The verified batches from `D:\مشاريع الكرمة` add 59 local plan images, with 107 explicit unit matches. For an otherwise-unmapped unit, the directory may reuse a plan only from the same project and exact same area; an explicit unit match always takes precedence. The first existing mapped plan for that project-area pair is used, and the details dialog labels it as a reused layout. This adds 131 same-project/area matches, for 238 units with a plan image across the six mapped projects.
