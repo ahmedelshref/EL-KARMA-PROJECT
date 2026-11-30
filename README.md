@@ -26,7 +26,8 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 
 ## Performance
 
-- Unit cards render in batches of 36; search and sorting keep the complete project data available without creating hundreds of cards at once.
+- Unit cards render in batches of 36 as the visitor scrolls; upcoming units load automatically before the end of the list, without a manual load-more button.
+- Project navigation uses a brief, low-cost transition rather than staggered card animations; dialogs avoid full-screen backdrop blur.
 - JSON and text assets use gzip when supported and ETags for repeat visits. The PDF library loads only when a user opens the share sheet.
 - The interface uses local system fonts instead of waiting for a remote font service. Oversized plan JPEGs were resized to at most 2400 px and recompressed; all 297 assets now total about 59 MB.
 

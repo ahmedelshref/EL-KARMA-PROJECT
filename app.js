@@ -592,7 +592,10 @@ let activeUnit = null;
 let activePlanImagePath = null;
 let showAllUnits = false;
 const UNIT_PAGE_SIZE = 36;
-let unitRenderLimit = UNIT_PAGE_SIZE;
+let unitRenderLimit = 0;
+let visibleUnitMatches = [];
+let unitLoadObserver = null;
+let unitLoadFrame = null;
 let unitSearchTimer = null;
 let unitSheetBlob = null;
 let unitSheetUrl = null;
@@ -836,6 +839,20 @@ function renderProjectOptions(query = "") {
   });
 }
 
+function showView(view) {
+  view.classList.remove("is-entering");
+  view.hidden = false;
+  requestAnimationFrame(() => view.classList.add("is-entering"));
+}
+
+for (const view of [landingView, projectView]) {
+  view.addEventListener("animationend", (event) => {
+    if (event.target === view && event.animationName === "view-enter") {
+      view.classList.remove("is-entering");
+    }
+  });
+}
+
 function renderPaymentPlan(target, project, detailed = false) {
   target.replaceChildren();
   const paymentPlan = project.paymentPlan;
@@ -895,17 +912,16 @@ function renderPaymentPlan(target, project, detailed = false) {
 function selectProject(project) {
   selectedProject = project;
   showAllUnits = false;
-  unitRenderLimit = UNIT_PAGE_SIZE;
   projectDialog.close();
   landingView.hidden = true;
-  projectView.hidden = false;
+  showView(projectView);
   document.querySelector("#project-title").textContent = project.name;
   document.querySelector("#unit-search").value = "";
   document.querySelector("#unit-sort").value = "default";
   renderPaymentPlan(document.querySelector("#payment-plan"), project);
   renderUnitModeControls();
   renderUnits();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo(0, 0);
 }
 
 function isAvailableUnit(unit) {
@@ -939,7 +955,7 @@ function enterDeveloperMode() {
   document.querySelector("#developer-open-button").classList.add("is-active");
   document.querySelector("#developer-open-button").title = "وضع المطور مفعل";
   updateDeveloperStatusToolbar();
-  if (selectedProject) renderUnits();
+  if (selectedProject) renderUnits(true);
 }
 
 function exitDeveloperMode() {
@@ -951,7 +967,7 @@ function exitDeveloperMode() {
   document.querySelector("#developer-open-button").title = "فتح وضع المطور";
   document.querySelector("#developer-status-feedback").hidden = true;
   updateDeveloperStatusToolbar();
-  if (selectedProject) renderUnits();
+  if (selectedProject) renderUnits(true);
 }
 
 function renderUnitModeControls() {
@@ -1009,7 +1025,7 @@ function createUnitCard(unit) {
       }
       setDeveloperStatusFeedback("", false);
       updateDeveloperStatusToolbar();
-      renderUnits();
+      renderUnits(true);
     });
   }
   top.append(nameGroup, status);
@@ -1045,8 +1061,38 @@ function createUnitCard(unit) {
   return card;
 }
 
-function renderUnits() {
+function appendNextUnitBatch() {
   const grid = document.querySelector("#units-grid");
+  const sentinel = grid.querySelector(".unit-load-sentinel");
+  if (!sentinel || unitRenderLimit >= visibleUnitMatches.length) return;
+
+  const nextLimit = Math.min(unitRenderLimit + UNIT_PAGE_SIZE, visibleUnitMatches.length);
+  const batch = document.createDocumentFragment();
+  for (let index = unitRenderLimit; index < nextLimit; index += 1) {
+    batch.append(createUnitCard(visibleUnitMatches[index]));
+  }
+  grid.insertBefore(batch, sentinel);
+  unitRenderLimit = nextLimit;
+  if (unitRenderLimit === visibleUnitMatches.length) {
+    unitLoadObserver?.unobserve(sentinel);
+    sentinel.remove();
+  }
+}
+
+function scheduleUnitBatchLoad() {
+  if (unitLoadFrame !== null) return;
+  unitLoadFrame = requestAnimationFrame(() => {
+    unitLoadFrame = null;
+    const sentinel = document.querySelector("#units-grid .unit-load-sentinel");
+    if (sentinel && sentinel.getBoundingClientRect().top <= window.innerHeight + 600) {
+      appendNextUnitBatch();
+    }
+  });
+}
+
+function renderUnits(preserveVisibleCount = false) {
+  const grid = document.querySelector("#units-grid");
+  const previousRenderLimit = unitRenderLimit;
   const query = document.querySelector("#unit-search").value.trim().toLocaleLowerCase("ar");
   const matches = selectedProject.units.filter((unit) => {
     const searchable = [unit.number, unit.building, unit.type, unit.view, unit.floor, getEffectiveUnitStatus(unit), unit.area]
@@ -1075,7 +1121,11 @@ function renderUnits() {
     });
   }
 
+  const previousSentinel = grid.querySelector(".unit-load-sentinel");
+  if (previousSentinel) unitLoadObserver?.unobserve(previousSentinel);
   grid.replaceChildren();
+  visibleUnitMatches = matches;
+  unitRenderLimit = 0;
   document.querySelector("#unit-results-count").textContent = showAllUnits
     ? `${formatNumber(matches.length)} من ${formatNumber(selectedProject.units.length)} وحدة`
     : `${formatNumber(matches.length)} وحدة متاحة`;
@@ -1088,20 +1138,34 @@ function renderUnits() {
     grid.append(empty);
     return;
   }
-  const visibleMatches = matches.slice(0, unitRenderLimit);
-  visibleMatches.forEach((unit) => grid.append(createUnitCard(unit)));
-  if (visibleMatches.length < matches.length) {
-    const remaining = matches.length - visibleMatches.length;
-    const loadMoreButton = document.createElement("button");
-    loadMoreButton.type = "button";
-    loadMoreButton.className = "load-more-units";
-    loadMoreButton.textContent = `عرض ${formatNumber(Math.min(UNIT_PAGE_SIZE, remaining))} وحدة إضافية`;
-    loadMoreButton.addEventListener("click", () => {
-      unitRenderLimit += UNIT_PAGE_SIZE;
-      renderUnits();
-    });
-    grid.append(loadMoreButton);
+
+  const sentinel = document.createElement("div");
+  sentinel.className = "unit-load-sentinel";
+  sentinel.setAttribute("aria-hidden", "true");
+  grid.append(sentinel);
+
+  const initialLimit = preserveVisibleCount ? previousRenderLimit : UNIT_PAGE_SIZE;
+  while (unitRenderLimit < Math.min(initialLimit, matches.length)) {
+    appendNextUnitBatch();
   }
+  const remainingSentinel = grid.querySelector(".unit-load-sentinel");
+  if (remainingSentinel && unitLoadObserver) {
+    unitLoadObserver.observe(remainingSentinel);
+  } else if (remainingSentinel) {
+    scheduleUnitBatchLoad();
+  }
+}
+
+if ("IntersectionObserver" in window) {
+  unitLoadObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting
+      && entry.target === document.querySelector("#units-grid .unit-load-sentinel"))) {
+      appendNextUnitBatch();
+    }
+  }, { rootMargin: "600px 0px" });
+} else {
+  window.addEventListener("scroll", scheduleUnitBatchLoad, { passive: true });
+  window.addEventListener("resize", scheduleUnitBatchLoad);
 }
 
 function addFact(label, value, isPrice = false) {
@@ -1701,9 +1765,9 @@ function returnToHome() {
   activeUnit = null;
   activePlanImagePath = null;
   projectView.hidden = true;
-  landingView.hidden = false;
+  showView(landingView);
   document.querySelector("#project-picker-trigger").focus();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo(0, 0);
 }
 
 function closeDialogOnBackdrop(dialog) {
@@ -2066,7 +2130,7 @@ async function saveDeveloperStatusChanges() {
     updateDeveloperStatusToolbar();
     if (selectedProject) {
       renderUnitModeControls();
-      renderUnits();
+      renderUnits(true);
     }
   } catch (error) {
     changes.forEach(({ unit, originalStatus }) => {
@@ -2074,7 +2138,7 @@ async function saveDeveloperStatusChanges() {
     });
     setDeveloperStatusFeedback(error instanceof Error ? error.message : "تعذر حفظ حالات الوحدات.", true);
     updateDeveloperStatusToolbar();
-    if (selectedProject) renderUnits();
+    if (selectedProject) renderUnits(true);
   }
 }
 
@@ -2096,7 +2160,7 @@ async function saveProjectsFromAdmin() {
     if (selectedProject) {
       renderPaymentPlan(document.querySelector("#payment-plan"), selectedProject);
       renderUnitModeControls();
-      renderUnits();
+      renderUnits(true);
     }
     setAdminFeedback("تم الحفظ. التغييرات متاحة الآن لجميع الزوار.");
   } catch (error) {
@@ -2122,11 +2186,9 @@ async function loadProjectsFromServer() {
 loadProjectsFromServer();
 document.querySelector("#unit-search").addEventListener("input", () => {
   clearTimeout(unitSearchTimer);
-  unitRenderLimit = UNIT_PAGE_SIZE;
   unitSearchTimer = setTimeout(renderUnits, 100);
 });
 document.querySelector("#unit-sort").addEventListener("change", () => {
-  unitRenderLimit = UNIT_PAGE_SIZE;
   renderUnits();
 });
 unitDetailsAction.addEventListener("click", shareUnitDetails);
@@ -2138,7 +2200,6 @@ document.querySelectorAll("[data-close-unit-sheet]").forEach((button) => {
 });
 document.querySelector("#unit-mode-toggle").addEventListener("click", () => {
   showAllUnits = !showAllUnits;
-  unitRenderLimit = UNIT_PAGE_SIZE;
   renderUnitModeControls();
   renderUnits();
 });
