@@ -68,7 +68,35 @@ async function readJson() {
   return JSON.parse(await fsp.readFile(dataFile, "utf8"));
 }
 
+function inferUnitFloor(unit) {
+  const floor = typeof unit.floor === "string" ? unit.floor.trim() : unit.floor;
+  const unknownFloors = new Set(["", "غير محدد", "غير موضح", "غير موضح في النص", "غير محدد في النص"]);
+  if (floor !== undefined && floor !== null && !unknownFloors.has(String(floor).trim())) return floor;
+
+  const number = String(unit.number ?? "").trim().toUpperCase();
+  if (/^(?:G|AG|CG)\d*$/i.test(number)) return "الدور الأرضي";
+  if (/^B\d*$/i.test(number)) return "بدروم";
+  if (/^P\d*$/i.test(number)) return "مستوى المسبح";
+
+  const match = number.match(/(?:^|[^0-9])(\d{3})(?:[^0-9]|$)/);
+  if (!match) return floor || "";
+
+  const floorNumber = Number(match[1][0]);
+  const floorNames = ["الدور الأرضي", "الدور الأول", "الدور الثاني", "الدور الثالث", "الدور الرابع", "الدور الخامس", "الدور السادس", "الدور السابع", "الدور الثامن", "الدور التاسع"];
+  return floorNames[floorNumber] || floor || "";
+}
+
+function applyInferredFloors(projects) {
+  for (const project of projects) {
+    for (const unit of project.units || []) {
+      unit.floor = inferUnitFloor(unit);
+    }
+  }
+  return projects;
+}
+
 async function writeJson(projects) {
+  applyInferredFloors(projects);
   await fsp.mkdir(path.dirname(dataFile), { recursive: true });
   const tempFile = `${dataFile}.tmp-${process.pid}`;
   await fsp.writeFile(tempFile, JSON.stringify(projects), "utf8");
@@ -143,7 +171,6 @@ function parsedRowsToUnits(rows) {
         building: findHeaderIndex(headers, ["building", "المبنى", "عمارة"]),
         meterPrice: findHeaderIndex(headers, ["meter price", "السعر للمتر", "سعر المتر"]),
         price: findHeaderIndex(headers, ["total price", "سعر الوحدة", "السعر الاجمالي", "السعر الإجمالي", "اجمالي السعر"]),
-        status: findHeaderIndex(headers, ["status", "الحالة", "التوافر", "حجز"]),
       };
       break;
     }
@@ -161,14 +188,6 @@ function parsedRowsToUnits(rows) {
     const meterPrice = columns.meterPrice >= 0 ? cleanNumber(row[columns.meterPrice]) : null;
     let price = columns.price >= 0 ? cleanNumber(row[columns.price]) : null;
     if ((!price || price <= 0) && area && meterPrice) price = area * meterPrice;
-    const rawStatus = columns.status >= 0 ? String(row[columns.status] ?? "") : "";
-    const status = /sold|مبيع|مباعة/i.test(rawStatus)
-      ? "مباعة"
-      : /hold|محجوز|حجز/i.test(rawStatus)
-        ? "محجوزة"
-        : /stop|موقف/i.test(rawStatus)
-          ? "موقوفة"
-          : "متاحة";
     units.push({
       number: String(number).trim(),
       area,
@@ -177,7 +196,6 @@ function parsedRowsToUnits(rows) {
       meterPrice,
       floor: columns.floor >= 0 ? String(row[columns.floor] ?? "") : "",
       building: columns.building >= 0 ? String(row[columns.building] ?? "") : "",
-      status,
       price,
     });
   }
@@ -219,7 +237,6 @@ async function parseWorkbookBuffer(buffer) {
           building: findHeaderIndex(headers, ["building", "المبنى", "عمارة"]),
           meterPrice: findHeaderIndex(headers, ["meter price", "السعر للمتر", "سعر المتر"]),
           price: findHeaderIndex(headers, ["total price", "سعر الوحدة", "السعر الاجمالي", "السعر الإجمالي", "اجمالي السعر"]),
-          status: findHeaderIndex(headers, ["status", "الحالة", "التوافر", "حجز"]),
         };
         break;
       }
@@ -236,12 +253,6 @@ async function parseWorkbookBuffer(buffer) {
       let price = columns.price >= 0 ? cleanNumber(row[columns.price]) : null;
       if ((!price || price <= 0) && area && meterPrice) price = area * meterPrice;
 
-      const rawStatus = columns.status >= 0 ? String(row[columns.status] ?? "") : "";
-      let status = "متاحة";
-      if (/sold|مبيع|مباعة/i.test(rawStatus)) status = "مباعة";
-      else if (/hold|محجوز|حجز/i.test(rawStatus)) status = "محجوزة";
-      else if (/stop|موقف/i.test(rawStatus)) status = "موقوفة";
-
       units.push({
         number: String(number).trim(),
         area: area,
@@ -250,7 +261,6 @@ async function parseWorkbookBuffer(buffer) {
         meterPrice: meterPrice,
         floor: columns.floor >= 0 ? String(row[columns.floor] ?? "") : "",
         building: columns.building >= 0 ? String(row[columns.building] ?? "") : "",
-        status,
         price,
       });
     }
@@ -311,10 +321,6 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    if (req.method === "GET" && url.pathname === "/api/admin/status") {
-      send(res, 200, { authorized: isAuthorized(req) });
-      return;
-    }
 
     if (req.method === "POST" && url.pathname === "/api/admin/login") {
       const body = await readBody(req);
@@ -384,12 +390,9 @@ const server = http.createServer(async (req, res) => {
         const project = {
           id,
           name: body.name.trim(),
-          loadingRate: cleanNumber(body.loadingRate) ?? 0,
-          maintenanceDepositRate: cleanNumber(body.maintenanceDepositRate) ?? 0,
           paymentPlan: {
             downPaymentRate: cleanNumber(body.downPaymentRate) ?? 0,
             cashDiscountRate: cleanNumber(body.cashDiscountRate) ?? 0,
-            maintenanceRate: cleanNumber(body.maintenanceRate) ?? 0,
             years: cleanNumber(body.years) ?? 1,
             paymentsPerYear: cleanNumber(body.paymentsPerYear) ?? 12,
           },

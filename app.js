@@ -4,21 +4,6 @@ if (!Array.isArray(projects) || projects.length === 0) {
   throw new Error("Company project data is missing or empty.");
 }
 
-const sevanaUnitTerms = { loadingRate: 30, maintenanceDepositRate: 8 };
-const projectUnitTerms = {
-  "golden-home-1": { loadingRate: 25, maintenanceDepositRate: 8 },
-  "golden-home-2": { loadingRate: 25, maintenanceDepositRate: 8 },
-  "karma-la-vida": { loadingRate: 25, maintenanceDepositRate: 5 },
-  "ibiza-bay": { loadingRate: 30, maintenanceDepositRate: 10 },
-  "el-inter": { loadingRate: 30, maintenanceDepositRate: 5 },
-  "al-jawhara": { loadingRate: 25, maintenanceDepositRate: 5 },
-  sevana: sevanaUnitTerms,
-  "سيفانا": sevanaUnitTerms,
-  karnak: { loadingRate: 25, maintenanceDepositRate: 8 },
-  "el-hijaz-hub": { loadingRate: 30, maintenanceDepositRate: 5 },
-  "el-hadaba-point": { loadingRate: 30, maintenanceDepositRate: 5 },
-};
-
 const planImages = {
   sevana: {
     C110: "assets/sevana-layouts2/WhatsApp Image 2026-11-25 at 5.34.22 PM (1).jpeg",
@@ -532,12 +517,6 @@ function rebuildPlanLookups(projectList) {
 
 rebuildPlanLookups(projects);
 
-const statusClassNames = {
-  "متاحة": "status-available",
-  "محجوزة": "status-reserved",
-  "مباعة": "status-sold",
-  "موقوفة": "status-stopped",
-};
 const viewLabels = {
   "غير محددة": "NOT SPECIFIED",
   "حديقة": "GARDEN VIEW",
@@ -590,7 +569,6 @@ const sheetShareStatus = document.querySelector("#sheet-share-status");
 let selectedProject = null;
 let activeUnit = null;
 let activePlanImagePath = null;
-let showAllUnits = false;
 const UNIT_PAGE_SIZE = 36;
 let unitRenderLimit = 0;
 let visibleUnitMatches = [];
@@ -602,8 +580,6 @@ let unitSheetUrl = null;
 let unitPdfBlob = null;
 let unitPdfUrl = null;
 let pdfLibraryPromise = null;
-let developerMode = false;
-const pendingStatusChanges = new Map();
 
 unitPlanImage.addEventListener("click", () => {
   if (unitPlanImage.hidden) return;
@@ -630,39 +606,28 @@ function formatPrice(value) {
   return Number.isFinite(Number(value)) ? `${formatNumber(value)} ج.م` : "غير متوفر";
 }
 
-function getProjectUnitTerms(project) {
-  const projectName = typeof project.name === "string" ? project.name.trim() : "";
-  const staticTerms = projectUnitTerms[project.id] || projectUnitTerms[projectName] || projectUnitTerms[projectName.toLocaleLowerCase("en")] || null;
-  return {
-    loadingRate: project.loadingRate ?? project.unitTerms?.loadingRate ?? staticTerms?.loadingRate,
-    maintenanceDepositRate:
-      project.maintenanceDepositRate ??
-      project.unitTerms?.maintenanceDepositRate ??
-      staticTerms?.maintenanceDepositRate,
-  };
-}
-
-function isValidProjectRate(value) {
-  if (value === undefined || value === null || String(value).trim() === "") return false;
-  const rate = Number(value);
-  return Number.isFinite(rate) && rate >= 0 && rate <= 100;
-}
-
-function formatProjectRate(value) {
-  return isValidProjectRate(value) ? `${formatNumber(value)}%` : "بانتظار البيانات";
-}
-
-function calculateNetArea(area, loadingRate) {
-  if (area === undefined || area === null || String(area).trim() === "" || !isValidProjectRate(loadingRate)) return null;
-  const grossArea = Number(area);
-  if (!Number.isFinite(grossArea) || grossArea <= 0) return null;
-  return grossArea * (1 - Number(loadingRate) / 100);
-}
-
 function formatView(value) {
   if (value === undefined || value === null || value === "") return "NOT SPECIFIED";
   const normalized = String(value).trim();
   return viewLabels[normalized] || (/^[\x00-\x7F]+$/.test(normalized) ? normalized.toUpperCase() : "OTHER VIEW");
+}
+
+function getEffectiveUnitFloor(unit) {
+  const floor = typeof unit?.floor === "string" ? unit.floor.trim() : unit?.floor;
+  const unknownFloors = new Set(["", "غير محدد", "غير موضح", "غير موضح في النص", "غير محدد في النص"]);
+  if (floor !== undefined && floor !== null && !unknownFloors.has(String(floor).trim())) return floor;
+
+  const number = String(unit?.number ?? "").trim().toUpperCase();
+  if (/^(?:G|AG|CG)\d*$/i.test(number)) return "الدور الأرضي";
+  if (/^B\d*$/i.test(number)) return "بدروم";
+  if (/^P\d*$/i.test(number)) return "مستوى المسبح";
+
+  const match = number.match(/(?:^|[^0-9])(\d{3})(?:[^0-9]|$)/);
+  if (!match) return null;
+
+  const floorNumber = Number(match[1][0]);
+  const floorNames = ["الدور الأرضي", "الدور الأول", "الدور الثاني", "الدور الثالث", "الدور الرابع", "الدور الخامس", "الدور السادس", "الدور السابع", "الدور الثامن", "الدور التاسع"];
+  return floorNames[floorNumber] || null;
 }
 
 function calculateUnitPayment(unit, paymentPlan) {
@@ -671,10 +636,9 @@ function calculateUnitPayment(unit, paymentPlan) {
 
   const downPaymentRate = Number(paymentPlan.downPaymentRate);
   const cashDiscountRate = Number(paymentPlan.cashDiscountRate);
-  const maintenanceRate = Number(paymentPlan.maintenanceRate);
   const years = Number(paymentPlan.years);
   const paymentsPerYear = Number(paymentPlan.paymentsPerYear);
-  const rates = [downPaymentRate, cashDiscountRate, maintenanceRate];
+  const rates = [downPaymentRate, cashDiscountRate];
   if (
     !rates.every((rate) => Number.isFinite(rate) && rate >= 0 && rate <= 100) ||
     !Number.isFinite(years) ||
@@ -696,8 +660,6 @@ function calculateUnitPayment(unit, paymentPlan) {
     cashDiscountRate,
     cashDiscountAmount,
     cashPrice: price - cashDiscountAmount,
-    maintenanceRate,
-    maintenanceAmount: (price * maintenanceRate) / 100,
     years,
     paymentsPerYear,
     installmentCount,
@@ -856,7 +818,6 @@ for (const view of [landingView, projectView]) {
 function renderPaymentPlan(target, project, detailed = false) {
   target.replaceChildren();
   const paymentPlan = project.paymentPlan;
-  const unitTerms = getProjectUnitTerms(project);
 
   const title = document.createElement(detailed ? "p" : "p");
   title.className = detailed ? "eyebrow" : "payment-plan-title";
@@ -868,7 +829,6 @@ function renderPaymentPlan(target, project, detailed = false) {
     values.push(
       ["المقدم", paymentPlan.downPaymentRate, "%"],
       ["خصم الكاش", paymentPlan.cashDiscountRate, "%"],
-      ["رسوم الصيانة", paymentPlan.maintenanceRate, "%"],
       ["مدة السداد", paymentPlan.years, " سنة"],
       ["عدد الدفعات سنويًا", paymentPlan.paymentsPerYear, " دفعة"],
     );
@@ -882,11 +842,6 @@ function renderPaymentPlan(target, project, detailed = false) {
       });
     }
   }
-  values.push(
-    ["نسبة التحميل", formatProjectRate(unitTerms?.loadingRate), ""],
-    ["وديعة الصيانة", formatProjectRate(unitTerms?.maintenanceDepositRate), ""],
-  );
-
   values.forEach(([label, value, suffix]) => {
     if (value === undefined || value === null) return;
     const item = document.createElement("div");
@@ -911,7 +866,6 @@ function renderPaymentPlan(target, project, detailed = false) {
 
 function selectProject(project) {
   selectedProject = project;
-  showAllUnits = false;
   projectDialog.close();
   landingView.hidden = true;
   showView(projectView);
@@ -924,64 +878,10 @@ function selectProject(project) {
   window.scrollTo(0, 0);
 }
 
-function isAvailableUnit(unit) {
-  return getEffectiveUnitStatus(unit) === "متاحة";
-}
-
-function getEffectiveUnitStatus(unit) {
-  return pendingStatusChanges.get(unit)?.status || unit.status;
-}
-
-function updateDeveloperStatusToolbar() {
-  const toolbar = document.querySelector("#developer-status-toolbar");
-  const count = pendingStatusChanges.size;
-  toolbar.hidden = !developerMode;
-  document.querySelector("#developer-change-count").textContent =
-    count === 0 ? "0 تعديلات" : `${formatNumber(count)} ${count === 1 ? "تعديل" : "تعديلات"}`;
-  document.querySelector("#developer-save-button").disabled = count === 0;
-}
-
-function setDeveloperStatusFeedback(message, isError = false) {
-  const feedback = document.querySelector("#developer-status-feedback");
-  feedback.textContent = message;
-  feedback.dataset.state = isError ? "error" : "success";
-  feedback.hidden = false;
-}
-
-function enterDeveloperMode() {
-  developerMode = true;
-  document.querySelector("#admin-open-button").classList.add("is-developer-mode");
-  document.querySelector("#admin-open-button").title = "المحرر وضع التعديل السريع";
-  document.querySelector("#developer-open-button").classList.add("is-active");
-  document.querySelector("#developer-open-button").title = "وضع المطور مفعل";
-  updateDeveloperStatusToolbar();
-  if (selectedProject) renderUnits(true);
-}
-
-function exitDeveloperMode() {
-  pendingStatusChanges.clear();
-  developerMode = false;
-  document.querySelector("#admin-open-button").classList.remove("is-developer-mode");
-  document.querySelector("#admin-open-button").title = "لوحة التحكم";
-  document.querySelector("#developer-open-button").classList.remove("is-active");
-  document.querySelector("#developer-open-button").title = "فتح وضع المطور";
-  document.querySelector("#developer-status-feedback").hidden = true;
-  updateDeveloperStatusToolbar();
-  if (selectedProject) renderUnits(true);
-}
-
 function renderUnitModeControls() {
-  const availableCount = selectedProject.units.filter(isAvailableUnit).length;
-  document.querySelector("#project-unit-count").textContent = formatNumber(
-    showAllUnits ? selectedProject.units.length : availableCount,
-  );
-  document.querySelector("#project-unit-count-label").textContent = showAllUnits ? "وحدة مسجلة" : "وحدة متاحة";
-  document.querySelector("#units-heading").textContent = showAllUnits ? "كل وحدات المشروع" : "الوحدات المتاحة";
-  document.querySelector("#unit-mode-toggle").setAttribute("aria-pressed", String(showAllUnits));
-  document.querySelector("#unit-mode-label").textContent = showAllUnits ? "عرض المتاحة فقط" : "عرض كل الوحدات";
-  document.querySelector("#unit-mode-count").textContent = formatNumber(
-    showAllUnits ? availableCount : selectedProject.units.length,
-  );
+  document.querySelector("#project-unit-count").textContent = formatNumber(selectedProject.units.length);
+  document.querySelector("#project-unit-count-label").textContent = "وحدة مسجلة";
+  document.querySelector("#units-heading").textContent = "كل وحدات المشروع";
 }
 
 function createUnitCard(unit) {
@@ -1002,47 +902,24 @@ function createUnitCard(unit) {
   type.textContent = unit.type || "النوع غير موضح";
   nameGroup.append(number, type);
 
-  const effectiveStatus = getEffectiveUnitStatus(unit);
-  const status = document.createElement(developerMode && ["متاحة", "محجوزة"].includes(effectiveStatus) ? "button" : "span");
-  status.className = `status-pill ${statusClassNames[effectiveStatus] || ""}${developerMode ? " status-edit-button" : ""}`;
-  status.textContent = effectiveStatus || "الحالة غير موضحة";
-  if (developerMode && ["متاحة", "محجوزة"].includes(effectiveStatus)) {
-    status.type = "button";
-    status.title = effectiveStatus === "متاحة" ? "تحويل إلى محجوزة" : "إرجاع إلى متاحة";
-    status.addEventListener("click", (event) => {
-      event.stopPropagation();
-      const currentStatus = getEffectiveUnitStatus(unit);
-      const nextStatus = currentStatus === "متاحة" ? "محجوزة" : "متاحة";
-      if (nextStatus === unit.status) {
-        pendingStatusChanges.delete(unit);
-      } else {
-        pendingStatusChanges.set(unit, {
-          unit,
-          project: selectedProject,
-          originalStatus: unit.status,
-          status: nextStatus,
-        });
-      }
-      setDeveloperStatusFeedback("", false);
-      updateDeveloperStatusToolbar();
-      renderUnits(true);
-    });
-  }
-  top.append(nameGroup, status);
+  top.append(nameGroup);
 
   const meta = document.createElement("span");
   meta.className = "unit-card-meta";
-  [
+  const facts = [
     ["المساحة", `${formatNumber(unit.area)} م²`],
-    ["المبنى", unit.building || "غير موضح"],
-    ["الدور", unit.floor || "غير موضح"],
+    ["الدور", getEffectiveUnitFloor(unit) || "غير موضح"],
     ["الإطلالة", formatView(unit.view)],
     ["السعر قبل الخصم", formatPrice(unit.price)],
-  ].forEach(([label, value], index) => {
+  ];
+  if (unit.building && String(unit.building).trim()) {
+    facts.unshift(["المبنى", unit.building]);
+  }
+  facts.forEach(([label, value], index) => {
     const item = document.createElement("span");
     const itemLabel = document.createElement("span");
     const itemValue = document.createElement("strong");
-    if (index === 3) itemValue.className = "unit-card-price";
+    if (label === "السعر قبل الخصم") itemValue.className = "unit-card-price";
     itemLabel.textContent = label;
     itemValue.textContent = value;
     item.append(itemLabel, itemValue);
@@ -1095,11 +972,11 @@ function renderUnits(preserveVisibleCount = false) {
   const previousRenderLimit = unitRenderLimit;
   const query = document.querySelector("#unit-search").value.trim().toLocaleLowerCase("ar");
   const matches = selectedProject.units.filter((unit) => {
-    const searchable = [unit.number, unit.building, unit.type, unit.view, unit.floor, getEffectiveUnitStatus(unit), unit.area]
+    const searchable = [unit.number, unit.building, unit.type, unit.view, getEffectiveUnitFloor(unit), unit.area]
       .filter((value) => value !== undefined && value !== null)
       .join(" ")
       .toLocaleLowerCase("ar");
-    return searchable.includes(query) && (showAllUnits || isAvailableUnit(unit));
+    return searchable.includes(query);
   });
   const sortOptions = {
     "area-asc": { field: "area", direction: 1 },
@@ -1126,15 +1003,12 @@ function renderUnits(preserveVisibleCount = false) {
   grid.replaceChildren();
   visibleUnitMatches = matches;
   unitRenderLimit = 0;
-  document.querySelector("#unit-results-count").textContent = showAllUnits
-    ? `${formatNumber(matches.length)} من ${formatNumber(selectedProject.units.length)} وحدة`
-    : `${formatNumber(matches.length)} وحدة متاحة`;
+  document.querySelector("#unit-results-count").textContent =
+    `${formatNumber(matches.length)} من ${formatNumber(selectedProject.units.length)} وحدة`;
   if (matches.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty-results";
-    empty.textContent = showAllUnits
-      ? "لا توجد وحدات مطابقة لبحثك."
-      : "لا توجد وحدات متاحة مطابقة؛ اعرض كل الوحدات لرؤية بقية الحالات.";
+    empty.textContent = "لا توجد وحدات مطابقة لبحثك.";
     grid.append(empty);
     return;
   }
@@ -1201,14 +1075,6 @@ function openUnitDetails(unit) {
   unitPlanImage.setAttribute("aria-expanded", "false");
   const planImage = getUnitPlanImage(selectedProject, unit);
   activePlanImagePath = planImage.path;
-  const unitTerms = getProjectUnitTerms(selectedProject);
-  const netArea = calculateNetArea(unit.area, unitTerms?.loadingRate);
-  const netAreaValue =
-    netArea !== null
-      ? `${formatNumber(netArea)} م²`
-      : isValidProjectRate(unitTerms?.loadingRate)
-        ? "غير متوفرة في البيانات المحلية"
-        : "بانتظار نسبة التحميل";
   unitActionFeedback.hidden = true;
   unitActionFeedback.textContent = "";
   unitMessagePreview.hidden = true;
@@ -1216,21 +1082,20 @@ function openUnitDetails(unit) {
   unitPlanAction.hidden = true;
   document.querySelector("#unit-dialog-title").textContent = `${selectedProject.name} · وحدة ${unit.number}`;
   unitFacts.replaceChildren();
-  [
+  const facts = [
     ["المشروع", selectedProject.name],
     ["رقم الوحدة", unit.number],
-    ["الحالة", unit.status],
     ["نوع الوحدة", unit.type],
     ["المساحة الإجمالية", Number.isFinite(Number(unit.area)) && Number(unit.area) > 0 ? `${formatNumber(unit.area)} م²` : null],
-    ["نسبة التحميل", formatProjectRate(unitTerms?.loadingRate)],
-    ["صافي المساحة بعد التحميل", netAreaValue],
-    ["وديعة الصيانة", formatProjectRate(unitTerms?.maintenanceDepositRate)],
-    ["المبنى", unit.building],
-    ["الدور", unit.floor],
+    ["الدور", getEffectiveUnitFloor(unit)],
     ["الإطلالة", formatView(unit.view)],
     ["سعر المتر", Number.isFinite(Number(unit.meterPrice)) ? formatPrice(unit.meterPrice) : null],
     ["السعر الإجمالي قبل الخصم", Number.isFinite(Number(unit.price)) ? formatPrice(unit.price) : null],
-  ].forEach(([label, value]) => addFact(label, value, label === "السعر الإجمالي قبل الخصم"));
+  ];
+  if (unit.building && String(unit.building).trim()) {
+    facts.splice(3, 0, ["المبنى", unit.building]);
+  }
+  facts.forEach(([label, value]) => addFact(label, value, label === "السعر الإجمالي قبل الخصم"));
   renderUnitPaymentDetails(unitPaymentDetails, selectedProject, unit);
 
   unitPlanImage.hidden = true;
@@ -1286,12 +1151,6 @@ function renderUnitPaymentDetails(target, project, unit) {
       ],
       ["مدة السداد", formatYears(summary.years)],
     ];
-    if (summary.maintenanceRate > 0) {
-      details.push([
-        `رسوم الصيانة (${formatNumber(summary.maintenanceRate)}%)`,
-        formatPrice(summary.maintenanceAmount),
-      ]);
-    }
 
     details.forEach(([label, value]) => {
       const item = document.createElement("div");
@@ -1326,29 +1185,19 @@ function buildUnitMessage(project, unit) {
     value !== undefined && value !== null && String(value).trim() !== ""
       ? String(value)
       : "غير متوفر في البيانات المحلية";
-  const unitTerms = getProjectUnitTerms(project);
-  const netArea = calculateNetArea(unit.area, unitTerms?.loadingRate);
-  const netAreaValue =
-    netArea !== null
-      ? `${formatNumber(netArea)} م²`
-      : isValidProjectRate(unitTerms?.loadingRate)
-        ? "غير متوفرة في البيانات المحلية"
-        : "بانتظار نسبة التحميل";
   const details = [
     ["🏗️", "المشروع", displayValue(project.name)],
     ["🔢", "رقم الوحدة", displayValue(unit.number)],
-    ["🔖", "الحالة", displayValue(unit.status)],
     ["🏠", "نوع الوحدة", displayValue(unit.type)],
     ["📐", "المساحة الإجمالية", hasNumber(unit.area) && Number(unit.area) > 0 ? `${formatNumber(unit.area)} م²` : "غير متوفرة في البيانات المحلية"],
-    ["📊", "نسبة التحميل", formatProjectRate(unitTerms?.loadingRate)],
-    ["📏", "صافي المساحة بعد التحميل", netAreaValue],
-    ["🧰", "وديعة الصيانة", formatProjectRate(unitTerms?.maintenanceDepositRate)],
-    ["🏢", "المبنى", displayValue(unit.building)],
-    ["🪜", "الطابق", unit.floor === "غير موضح في النص" ? "غير محدد" : displayValue(unit.floor)],
+    ["🪜", "الطابق", displayValue(getEffectiveUnitFloor(unit))],
     ["🌅", "الإطلالة", formatView(unit.view)],
     ["📏", "سعر المتر", hasNumber(unit.meterPrice) && Number(unit.meterPrice) > 0 ? formatPrice(unit.meterPrice) : "غير متوفر في البيانات المحلية"],
     ["🚚", "موعد تسليم المشروع", getProjectDeliveryDate(project)],
   ];
+  if (unit.building && String(unit.building).trim()) {
+    details.splice(4, 0, ["🏢", "المبنى", String(unit.building).trim()]);
+  }
   const summary = calculateUnitPayment(unit, project.paymentPlan);
   const price = summary
     ? formatPrice(summary.price)
@@ -1362,7 +1211,6 @@ function buildUnitMessage(project, unit) {
         `💰 *سعر الكاش بعد الخصم:* ${formatPrice(summary.cashPrice)}`,
         `🧾 *المتبقي للتقسيط بعد المقدم:* ${formatPrice(summary.installmentBalance)}`,
         `📅 *القسط الشهري:* ${formatPrice(summary.monthlyInstallment)}`,
-        `🛠️ *رسوم الصيانة (${formatNumber(summary.maintenanceRate)}%):* ${formatPrice(summary.maintenanceAmount)}`,
         `⏳ *مدة السداد:* ${formatYears(summary.years)}`,
       ]
     : ["⚠️ تعذر حساب تفاصيل السداد؛ راجع سعر الوحدة وخطة المشروع المسجلة."];
@@ -1377,7 +1225,7 @@ function buildUnitMessage(project, unit) {
     `💵 *سعر الوحدة قبل الخصم:* ${price}`,
     ...paymentDetails,
     "",
-    "⚠️ الأسعار والتوافر يخضعان للتأكيد وقت الحجز.",
+    "⚠️ الأسعار تخضع للتأكيد وقت الحجز.",
   ].join("\n");
 }
 
@@ -1485,11 +1333,6 @@ async function createUnitShareSheet(project, unit) {
   context.font = "700 28px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
   fitSheetText(context, project.name, 760, 28, 18, "700");
   context.fillText(project.name, 2330, 150);
-  if (isDefinedShareValue(unit.status)) {
-    context.fillStyle = "#9fb091";
-    context.font = "600 20px 'IBM Plex Sans Arabic', Tahoma, sans-serif";
-    context.fillText(unit.status, 2330, 184);
-  }
 
   const planBox = { x: 70, y: 250, width: 1050, height: 1235 };
   context.fillStyle = "#f7f7f3";
@@ -1534,15 +1377,16 @@ async function createUnitShareSheet(project, unit) {
   const basicFacts = [
     ["المشروع", project.name],
     ["رقم الوحدة", unit.number],
-    ["الحالة", unit.status],
     ["نوع الوحدة", isDefinedShareValue(unit.type) ? unit.type : null],
     ["المساحة الإجمالية", Number.isFinite(Number(unit.area)) ? `${formatNumber(unit.area)} م²` : null],
-    ["المبنى", isDefinedShareValue(unit.building) ? unit.building : null],
-    ["الدور", isDefinedShareValue(unit.floor) ? unit.floor : null],
+    ["الدور", isDefinedShareValue(getEffectiveUnitFloor(unit)) ? getEffectiveUnitFloor(unit) : null],
     ["الإطلالة", isDefinedShareValue(unit.view) ? formatView(unit.view) : null],
     ["سعر المتر", Number.isFinite(Number(unit.meterPrice)) ? formatPrice(unit.meterPrice) : null],
     ["السعر قبل الخصم", summary ? formatPrice(summary.price) : null],
-  ].filter(([, value]) => isDefinedShareValue(value));
+  ];
+  if (isDefinedShareValue(unit.building)) {
+    basicFacts.splice(3, 0, ["المبنى", unit.building]);
+  }
 
   const cardWidth = 380;
   const cardHeight = 118;
@@ -1568,7 +1412,6 @@ async function createUnitShareSheet(project, unit) {
     ["سعر الكاش", formatPrice(summary.cashPrice)],
     ["مدة السداد", formatYears(summary.years)],
     ["القسط الشهري", formatPrice(summary.installmentBalance / (summary.years * 12))],
-    ["رسوم الصيانة", summary.maintenanceRate > 0 ? formatPrice(summary.maintenanceAmount) : null],
     ["تاريخ التسليم", getProjectDeliveryDate(project)],
   ].filter(([, value]) => isDefinedShareValue(value)) : [];
 
@@ -1797,35 +1640,7 @@ let editingProjectIndex = 0;
 let editingUnitIndex = 0;
 
 document.querySelector("#admin-open-button").addEventListener("click", () => {
-  if (developerMode) {
-    openAdminEditor();
-  }
   adminDialog.showModal();
-});
-document.querySelector("#developer-open-button").addEventListener("click", async () => {
-  if (developerMode) {
-    document.querySelector("#developer-status-toolbar").scrollIntoView({ behavior: "smooth", block: "center" });
-    return;
-  }
-
-  try {
-    const response = await fetch("/api/admin/status", { cache: "no-store" });
-    const status = await response.json();
-    if (response.ok && status.authorized) {
-      enterDeveloperMode();
-      if (selectedProject) {
-        document.querySelector("#developer-status-toolbar").scrollIntoView({ behavior: "smooth", block: "center" });
-      } else {
-        openProjectPicker();
-      }
-      return;
-    }
-  } catch {}
-
-  adminLoginForm.hidden = false;
-  adminEditor.hidden = true;
-  adminDialog.showModal();
-  document.querySelector("#admin-password").focus();
 });
 document.querySelector("[data-close-admin]").addEventListener("click", () => adminDialog.close());
 closeDialogOnBackdrop(adminDialog);
@@ -1863,15 +1678,11 @@ function fillUnitSelect() {
 function fillProjectForm() {
   const project = projects[editingProjectIndex];
   const payment = project.paymentPlan || {};
-  const unitTerms = getProjectUnitTerms(project);
   document.querySelector("#admin-project-name").value = project.name || "";
   document.querySelector("#admin-down-payment").value = payment.downPaymentRate ?? "";
   document.querySelector("#admin-cash-discount").value = payment.cashDiscountRate ?? "";
-  document.querySelector("#admin-maintenance-rate").value = payment.maintenanceRate ?? "";
   document.querySelector("#admin-years").value = payment.years ?? "";
   document.querySelector("#admin-payments-per-year").value = payment.paymentsPerYear ?? "";
-  document.querySelector("#admin-loading-rate").value = unitTerms.loadingRate ?? "";
-  document.querySelector("#admin-maintenance-deposit").value = unitTerms.maintenanceDepositRate ?? "";
 }
 
 function fillUnitForm() {
@@ -1889,7 +1700,7 @@ function fillUnitForm() {
   ].forEach(([selector, field]) => {
     document.querySelector(selector).value = unit[field] ?? "";
   });
-  document.querySelector("#admin-unit-status").value = unit.status || "متاحة";
+  document.querySelector("#admin-unit-floor").value = getEffectiveUnitFloor(unit) || "";
 }
 
 function openAdminEditor() {
@@ -1913,7 +1724,6 @@ adminLoginForm.addEventListener("submit", async (event) => {
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error || "تعذر تسجيل الدخول.");
-    enterDeveloperMode();
     openAdminEditor();
   } catch (error) {
     feedback.textContent = error.message;
@@ -1939,13 +1749,10 @@ document.querySelector("#admin-project-form").addEventListener("submit", async (
   event.preventDefault();
   const project = projects[editingProjectIndex];
   project.name = document.querySelector("#admin-project-name").value.trim();
-  project.loadingRate = Number(document.querySelector("#admin-loading-rate").value);
-  project.maintenanceDepositRate = Number(document.querySelector("#admin-maintenance-deposit").value);
   project.paymentPlan = {
     ...(project.paymentPlan || {}),
     downPaymentRate: Number(document.querySelector("#admin-down-payment").value),
     cashDiscountRate: Number(document.querySelector("#admin-cash-discount").value),
-    maintenanceRate: Number(document.querySelector("#admin-maintenance-rate").value),
     years: Number(document.querySelector("#admin-years").value),
     paymentsPerYear: Number(document.querySelector("#admin-payments-per-year").value),
   };
@@ -1960,7 +1767,6 @@ document.querySelector("#admin-unit-form").addEventListener("submit", async (eve
   unit.number = document.querySelector("#admin-unit-number").value.trim();
   unit.area = Number(document.querySelector("#admin-unit-area").value);
   unit.type = document.querySelector("#admin-unit-type").value.trim();
-  unit.status = document.querySelector("#admin-unit-status").value;
   unit.floor = document.querySelector("#admin-unit-floor").value.trim();
   unit.building = document.querySelector("#admin-unit-building").value.trim();
   unit.view = document.querySelector("#admin-unit-view").value.trim();
@@ -1981,7 +1787,6 @@ document.querySelector("#admin-add-unit").addEventListener("click", async () => 
     meterPrice: 0,
     floor: "",
     building: "",
-    status: "متاحة",
     price: 0,
   };
   project.units.push(unit);
@@ -2008,7 +1813,6 @@ document.querySelector("#admin-add-project").addEventListener("click", async () 
     paymentPlan: {
       downPaymentRate: 0,
       cashDiscountRate: 0,
-      maintenanceRate: 0,
       years: 1,
       paymentsPerYear: 12,
     },
@@ -2059,11 +1863,8 @@ document.querySelector("#admin-import-button").addEventListener("click", async (
         data,
         downPaymentRate: 0,
         cashDiscountRate: 0,
-        maintenanceRate: 0,
         years: 1,
         paymentsPerYear: 12,
-        loadingRate: Number(document.querySelector("#admin-import-loading-rate").value),
-        maintenanceDepositRate: Number(document.querySelector("#admin-import-maintenance-rate").value),
       }),
     });
     const result = await response.json();
@@ -2104,46 +1905,7 @@ document.querySelector("#admin-logout").addEventListener("click", async () => {
   adminEditor.hidden = true;
   adminLoginForm.hidden = false;
   document.querySelector("#admin-password").value = "";
-  exitDeveloperMode();
 });
-
-async function saveDeveloperStatusChanges() {
-  if (pendingStatusChanges.size === 0) return;
-
-  const changes = [...pendingStatusChanges.values()];
-  changes.forEach(({ unit, status }) => {
-    unit.status = status;
-  });
-
-  try {
-    const response = await fetch("/api/admin/projects", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(projects),
-    });
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "تعذر حفظ حالات الوحدات.");
-
-    pendingStatusChanges.clear();
-    window.COMPANY_PROJECTS = projects;
-    setDeveloperStatusFeedback("تم حفظ التعديلات على الموقع لجميع الزوار.");
-    updateDeveloperStatusToolbar();
-    if (selectedProject) {
-      renderUnitModeControls();
-      renderUnits(true);
-    }
-  } catch (error) {
-    changes.forEach(({ unit, originalStatus }) => {
-      unit.status = originalStatus;
-    });
-    setDeveloperStatusFeedback(error instanceof Error ? error.message : "تعذر حفظ حالات الوحدات.", true);
-    updateDeveloperStatusToolbar();
-    if (selectedProject) renderUnits(true);
-  }
-}
-
-document.querySelector("#developer-save-button").addEventListener("click", saveDeveloperStatusChanges);
-document.querySelector("#developer-exit-button").addEventListener("click", exitDeveloperMode);
 
 async function saveProjectsFromAdmin() {
   try {
@@ -2197,11 +1959,6 @@ document.querySelector("#download-unit-sheet").addEventListener("click", downloa
 document.querySelector("#share-unit-sheet").addEventListener("click", shareUnitShareSheet);
 document.querySelectorAll("[data-close-unit-sheet]").forEach((button) => {
   button.addEventListener("click", () => unitSheetDialog.close());
-});
-document.querySelector("#unit-mode-toggle").addEventListener("click", () => {
-  showAllUnits = !showAllUnits;
-  renderUnitModeControls();
-  renderUnits();
 });
 closeDialogOnBackdrop(projectDialog);
 closeDialogOnBackdrop(unitDialog);

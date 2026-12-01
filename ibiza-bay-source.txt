@@ -1,0 +1,69 @@
+1 P03 2 Bedroom Beach Front Smart lock 104 64,200 6,676,800
+2 P04 2 Bedroom Beach Front Smart lock 96 64,200 6,163,200
+3 P05 Studio Beach Front Smart lock 57 64,200 3,659,400
+4 P11 1 Bedroom Pool & full Sea View Smart lock 70 48,150 3,370,500
+5 P12 1 Bedroom Pool & full Sea View Smart lock 70 48,150 3,370,500
+6 P13 1 Bedroom Pool & full Sea View Smart lock 69 48,150 3,322,350
+7 P15 1 Bedroom Street View Smart lock 60 37,450 2,247,000
+8 P16 1 Bedroom Street View Smart lock 60 37,450 2,247,000
+9 P17 2Bedroom Street View Smart lock 85 37,450 3,183,250
+10 G01 3 Bedroom Panorama Smart lock 135 69,550 9,389,250
+11 G03 2 Bedroom Panorama Smart lock 104 69,550 7,233,200
+12 G06 1 Bedroom Panorama Smart lock 71 58,850 4,178,350
+13 G08 1 Bedroom full sea view Smart lock 54 58,850 3,177,900
+14 G09 1 Bedroom full sea view Smart lock 70 58,850 4,119,500
+15 G12 1 Bedroom full sea view Smart lock 70 53,500 3,745,000
+16 G13 1 Bedroom full sea view Smart lock 70 53,500 3,745,000
+17 G15 1 Bedroom full sea view Smart lock 65 53,500 3,477,500
+18 G18 1 Bedroom Pool view Smart lock 70 48,150 3,370,500
+19 G19 1 Bedroom Pool view Smart lock 70 48,150 3,370,500
+20 G26 2 Bedroom Panorama Smart lock 103 69,550 7,163,650
+21 G27 1 Bedroom Street Smart lock 60 37,450 2,247,000
+22 G31 1 Bedroom Street Smart lock 60 37,450 2,247,000
+23 103 2 Bedroom Panorama Smart lock 104 74,900 7,789,600
+24 105 Studio Panorama Smart lock 57 74,900 4,269,300
+25 110 1 Bedroom full sea view Smart lock 70 64,200 4,494,000
+Hold
+Sold
+Reserved
+EGP Price	Price Meter	Area	Smart lock	View	Unit type	Unit No
+
+-- 1 of 2 --
+
+26 113 1 Bedroom full sea view Smart lock 70 58,850 4,119,500
+27 114 1 Bedroom full sea view Smart lock 69 58,850 4,060,650
+28 116 1 Bedroom full sea view Smart lock 67 58,850 3,942,950
+29 117 1 Bedroom full sea view Smart lock 67 58,850 3,942,950
+30 128 2 Bedroom Panorama Smart lock 103 74,900 7,714,700
+31 204 2 Bedroom Panorama smart lock 96 74,900 7,190,400
+32 209 1 Bedroom full sea view smart lock 70 64,200 4,494,000
+33 211 1 Bedroom full sea view smart lock 70 58,850 4,119,500
+34 213 1 Bedroom full sea view smart lock 70 58,850 4,119,500
+35 216 1 Bedroom full sea view smart lock 67 58,850 3,942,950
+36 219 1 Bedroom Pool view smart lock 69 48,150 3,322,350
+37 230 1 Bedroom Street smart lock 62 40,660 2,520,920
+38 306 1 Bedroom Panorama Smart lock 71 69,550 4,938,050
+39 310 1 Bedroom full sea view Smart lock 70 69,550 4,868,500
+40 311 1 Bedroom full sea view Smart lock 70 64,200 4,494,000
+41 314 1 Bedroom full sea view Smart lock 69 64,200 4,429,800
+42 316 1 Bedroom full sea view Smart lock 67 64,200 4,301,400
+43 329 1 Bedroom Street Smart lock 62 40,660 2,520,920
+44 334 1 Bedroom Street Smart lock 62 40,660 2,520,920
+45 401 3 Bedroom Panorama Smart lock 135 80,250 10,833,750
+46 402 2 Bedroom Panorama Smart lock 110 80,250 8,827,500
+47 403 2 Bedroom Panorama Smart lock 104 80,250 8,346,000
+48 404 2 Bedroom Panorama Smart lock 96 80,250 7,704,000
+49 406 1 Bedroom Panorama Smart lock 71 69,550 4,938,050
+50 409 1 Bedroom full sea view Smart lock 70 69,550 4,868,500
+51 411 1 Bedroom full sea view Smart lock 70 64,200 4,494,000
+52 413 1 Bedroom full sea view Smart lock 70 64,200 4,494,000
+53 417 1 Bedroom Pool view Smart lock 67 64,200 4,301,400
+54 419 1 Bedroom Pool view Smart lock 69 48,150 3,322,350
+55 421 1 Bedroom Pool view Smart lock 70 48,150 3,370,500
+56 429 1 Bedroom Street Smart lock 62 40,660 2,520,920
+57 430 1 Bedroom Street Smart lock 62 40,660 2,520,920
+58 432 2 Bedroom Street Smart lock 96 40,660 3,903,360
+59 433 1 Bedroom Street Smart lock 62 40,660 2,520,920
+
+-- 2 of 2 --
+

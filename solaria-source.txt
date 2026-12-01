@@ -1,0 +1,419 @@
+Available
+متاح 67 Reserved
+محجوز 67 Sold
+مباع 28
+MAINT. 8%
+صيانة
+No
+م
+Unit
+الوحدة
+Floor
+الدور
+Type
+النوع
+Area m²
+المساحة
+Price / m²
+سعر المتر
+Price EGP
+السعر بالجنيه
+Price EUR
+السعر باليورو
+Down
+Payment
+المقدم
+Quarterly ×12
+القسط الربع سنوي
+Cash EGP
+كاش بالجنيه
+Cash EUR
+كاش باليورو
+8% Deposit
+وديعة	8 %
+Status
+الحالة
+Sold / Reserved by
+جهة البيع
+Issue Date
+تاريخ الحجز	/	البيع
+Expiry Date
+تاريخ انتهاء الحجز
+1 B01 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved The Home 22-10-2026 06-11-2026
+2 B02 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+3 B03 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+4 B04 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+5 B05 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+6 B06 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+7 B07 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+8 B08 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+9 B09 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+10 B10 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+11 B11 Basement Studio + Garden 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+12 B12 Basement Studio 55 55,000 3,025,000 €51,709 907,500 176,458 2,571,250 €43,953 242,000 Available
+13 B13 Basement Studio 60 55,000 3,300,000 €56,410 990,000 192,500 2,805,000 €47,949 264,000 Available
+14 B14 Basement Studio 30 55,000 1,650,000 €28,205 495,000 96,250 1,402,500 €23,974 132,000 Sold el karma 04-11-2026
+15 B15 Basement One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Available
+16 B16 Basement Studio 46 55,000 2,530,000 €43,248 759,000 147,583 2,150,500 €36,761 202,400 Available
+17 B17 Basement Studio 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+18 B18 Basement Studio 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+19 B19 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+20 B20 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+21 B21 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+22 B22 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+23 B23 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+24 B24 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+25 B25 Basement Studio + Garden 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+26 B26 Basement One Bedroom + Garden 65 55,000 3,575,000 €61,111 1,072,500 208,542 3,038,750 €51,944 286,000 Available
+27 G01 Ground Studio 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 23-10-2026 07-11-2026
+28 G02 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 23-10-2026 07-11-2026
+29 G03 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 23-10-2026 07-11-2026
+30 G04 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 23-10-2026 07-11-2026
+31 G05 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 23-10-2026 07-11-2026
+BASEMENT | البدروم
+GROUND FLOOR | الدور األرضي
+STATUS LEGEND | دليل حاالت الوحدات Ends ≤ 3 days
+ينتهي خالل	3	أيام
+Expired
+انتهى الحجز
+UNIT DETAILS | بيانات الوحدة 30% DP + 3 YEARS
+مقدم	30	%	و3	سنوات
+CASH -15%
+كاش بخصم	15 % RESERVATION | بيانات الحجز
+THE HOME DEVELOPMENT | سوالريا
+PARTNERS PRICE LIST — DAILY UPDATE قائمة أسعار الشركاء	—	تحديث يومي
+Sheraton St. 2nd row, Hurghada · 1,250 m² · B+G+4 · Handover: 2 years ثاني نمرة من شارع الشيراتون	–	الغردقة	·	1,250	م²·	بدروم	+	أرضي	+	4	أدوار	·	االستالم خالل سنتين Updated: 28-11-2026
+The Home Development · Solaria · Partners Price List · Page 1 of 5
+
+-- 1 of 5 --
+
+MAINT. 8%
+صيانة
+No
+م
+Unit
+الوحدة
+Floor
+الدور
+Type
+النوع
+Area m²
+المساحة
+Price / m²
+سعر المتر
+Price EGP
+السعر بالجنيه
+Price EUR
+السعر باليورو
+Down
+Payment
+المقدم
+Quarterly ×12
+القسط الربع سنوي
+Cash EGP
+كاش بالجنيه
+Cash EUR
+كاش باليورو
+8% Deposit
+وديعة	8 %
+Status
+الحالة
+Sold / Reserved by
+جهة البيع
+Issue Date
+تاريخ الحجز	/	البيع
+Expiry Date
+تاريخ انتهاء الحجز
+UNIT DETAILS | بيانات الوحدة 30% DP + 3 YEARS
+مقدم	30	%	و3	سنوات
+CASH -15%
+كاش بخصم	15 % RESERVATION | بيانات الحجز
+32 G06 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 25-10-2026 09-11-2026
+33 G07 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 25-10-2026 09-11-2026
+34 G08 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 26-10-2026 10-11-2026
+35 G09 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Sold The Home 18-11-2026
+36 G10 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Available
+37 G11 Ground Studio 60 55,000 3,300,000 €56,410 990,000 192,500 2,805,000 €47,949 264,000 Available
+38 G12 Ground Studio 30 55,000 1,650,000 €28,205 495,000 96,250 1,402,500 €23,974 132,000 Sold The Home 23-11-2026
+39 G13 Ground One Bedroom 50 55,000 2,750,000 €47,009 825,000 160,417 2,337,500 €39,957 220,000 Reserved Lavida 31-10-2026 15-11-2026
+40 G14 Ground Studio 46 55,000 2,530,000 €43,248 759,000 147,583 2,150,500 €36,761 202,400 Reserved Lavida 15-11-2026 30-11-2026
+41 G15 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 02-11-2026 17-11-2026
+42 G16 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 30-10-2026 14-11-2026
+43 G17 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 22-10-2026 06-11-2026
+44 G18 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 22-10-2026 06-11-2026
+45 G19 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 22-10-2026 06-11-2026
+46 G20 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 22-10-2026 06-11-2026
+47 G21 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 22-10-2026 06-11-2026
+48 G22 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Reserved Lavida 22-10-2026 06-11-2026
+49 G23 Ground One Bedroom 52 55,000 2,860,000 €48,889 858,000 166,833 2,431,000 €41,556 228,800 Sold Lavida 28-10-2026
+50 G24 Ground One Bedroom 65 55,000 3,575,000 €61,111 1,072,500 208,542 3,038,750 €51,944 286,000 Sold Lavida 28-10-2026
+51 101 1st Floor Studio 30 56,000 1,680,000 €28,718 504,000 98,000 1,428,000 €24,410 134,400 Reserved The Home 22-10-2026 06-11-2026
+52 102 1st Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 22-10-2026 06-11-2026
+53 103 1st Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 22-10-2026 06-11-2026
+54 104 1st Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+55 105 1st Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+56 106 1st Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+57 107 1st Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved El Karma 23-11-2026 08-12-2026
+58 108 1st Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+59 109 1st Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+60 110 1st Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+61 111 1st Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+62 112 1st Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+63 113 1st Floor One Bedroom 60 55,000 3,300,000 €56,410 990,000 192,500 2,805,000 €47,949 264,000 Available
+64 114 1st Floor One Bedroom 60 57,000 3,420,000 €58,462 1,026,000 199,500 2,907,000 €49,692 273,600 Available
+65 115 1st Floor Studio 38 58,000 2,204,000 €37,675 661,200 128,567 1,873,400 €32,024 176,320 Reserved The Home 25-10-2026 09-11-2026
+66 116 1st Floor One Bedroom 65 56,000 3,640,000 €62,222 1,092,000 212,333 3,094,000 €52,889 291,200 Available
+67 117 1st Floor Two Bedrooms 80 57,000 4,560,000 €77,949 1,368,000 266,000 3,876,000 €66,256 364,800 Reserved lavida 05-11-2026 20-11-2026
+68 118 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+69 119 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+70 120 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+FIRST FLOOR | الدور األول
+The Home Development · Solaria · Partners Price List · Page 2 of 5
+
+-- 2 of 5 --
+
+MAINT. 8%
+صيانة
+No
+م
+Unit
+الوحدة
+Floor
+الدور
+Type
+النوع
+Area m²
+المساحة
+Price / m²
+سعر المتر
+Price EGP
+السعر بالجنيه
+Price EUR
+السعر باليورو
+Down
+Payment
+المقدم
+Quarterly ×12
+القسط الربع سنوي
+Cash EGP
+كاش بالجنيه
+Cash EUR
+كاش باليورو
+8% Deposit
+وديعة	8 %
+Status
+الحالة
+Sold / Reserved by
+جهة البيع
+Issue Date
+تاريخ الحجز	/	البيع
+Expiry Date
+تاريخ انتهاء الحجز
+UNIT DETAILS | بيانات الوحدة 30% DP + 3 YEARS
+مقدم	30	%	و3	سنوات
+CASH -15%
+كاش بخصم	15 % RESERVATION | بيانات الحجز
+71 121 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+72 122 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+73 123 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+74 124 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 13-11-2026 28-11-2026
+75 125 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 13-11-2026 28-11-2026
+76 126 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 13-11-2026 28-11-2026
+77 127 1st Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 13-11-2026 28-11-2026
+78 128 1st Floor One Bedroom 67 58,000 3,886,000 €66,427 1,165,800 226,683 3,303,100 €56,463 310,880 Available
+79 201 2nd Floor Studio 30 56,000 1,680,000 €28,718 504,000 98,000 1,428,000 €24,410 134,400 Reserved The Home 22-10-2026 06-11-2026
+80 202 2nd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Sold The Home 12-11-2026
+81 203 2nd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 22-10-2026 06-11-2026
+82 204 2nd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 22-10-2026 06-11-2026
+83 205 2nd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+84 206 2nd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+85 207 2nd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved El Karma 21-11-2026 06-12-2026
+86 208 2nd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Sold Lavida 04-11-2026
+87 209 2nd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Reserved Lavida 12-11-2026 27-11-2026
+88 210 2nd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+89 211 2nd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+90 212 2nd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+91 213 2nd Floor One Bedroom 60 55,000 3,300,000 €56,410 990,000 192,500 2,805,000 €47,949 264,000 Available
+92 214 2nd Floor One Bedroom 60 57,000 3,420,000 €58,462 1,026,000 199,500 2,907,000 €49,692 273,600 Available
+93 215 2nd Floor Studio 38 58,000 2,204,000 €37,675 661,200 128,567 1,873,400 €32,024 176,320 Sold The Home 26-11-2026
+94 216 2nd Floor One Bedroom 65 56,000 3,640,000 €62,222 1,092,000 212,333 3,094,000 €52,889 291,200 Reserved Lavida 23-11-2026 08-12-2026
+95 217 2nd Floor Two Bedrooms 80 57,000 4,560,000 €77,949 1,368,000 266,000 3,876,000 €66,256 364,800 Reserved lavida 09-11-2026 24-11-2026
+96 218 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+97 219 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold the home 26-11-2026
+98 220 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Available
+99 221 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 22-10-2026 06-11-2026
+100 222 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 22-10-2026 06-11-2026
+101 223 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 24-10-2026 08-11-2026
+102 224 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 22-10-2026 06-11-2026
+103 225 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved el karma 29-10-2026 13-11-2026
+104 226 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved el karma 29-10-2026 13-11-2026
+105 227 2nd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 07-11-2026 22-11-2026
+106 228 2nd Floor One Bedroom 67 58,000 3,886,000 €66,427 1,165,800 226,683 3,303,100 €56,463 310,880 Available
+107 301 3rd Floor Studio 30 56,000 1,680,000 €28,718 504,000 98,000 1,428,000 €24,410 134,400 Sold The Home 24-11-2026
+108 302 3rd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 22-10-2026 06-11-2026
+SECOND FLOOR | الدور الثاني
+THIRD FLOOR | الدور الثالث
+The Home Development · Solaria · Partners Price List · Page 3 of 5
+
+-- 3 of 5 --
+
+MAINT. 8%
+صيانة
+No
+م
+Unit
+الوحدة
+Floor
+الدور
+Type
+النوع
+Area m²
+المساحة
+Price / m²
+سعر المتر
+Price EGP
+السعر بالجنيه
+Price EUR
+السعر باليورو
+Down
+Payment
+المقدم
+Quarterly ×12
+القسط الربع سنوي
+Cash EGP
+كاش بالجنيه
+Cash EUR
+كاش باليورو
+8% Deposit
+وديعة	8 %
+Status
+الحالة
+Sold / Reserved by
+جهة البيع
+Issue Date
+تاريخ الحجز	/	البيع
+Expiry Date
+تاريخ انتهاء الحجز
+UNIT DETAILS | بيانات الوحدة 30% DP + 3 YEARS
+مقدم	30	%	و3	سنوات
+CASH -15%
+كاش بخصم	15 % RESERVATION | بيانات الحجز
+109 303 3rd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 22-10-2026 06-11-2026
+110 304 3rd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved Lavida 25-10-2026 09-11-2026
+111 305 3rd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved Lavida 28-10-2026 12-11-2026
+112 306 3rd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved The Home 16-11-2026 01-12-2026
+113 307 3rd Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+114 308 3rd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+115 309 3rd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Reserved Lavida 09-11-2026 24-11-2026
+116 310 3rd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Reserved Lavida 27-11-2026 12-12-2026
+117 311 3rd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Reserved Lavida 27-11-2026 12-12-2026
+118 312 3rd Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+119 313 3rd Floor One Bedroom 60 55,000 3,300,000 €56,410 990,000 192,500 2,805,000 €47,949 264,000 Available
+120 314 3rd Floor One Bedroom 60 57,000 3,420,000 €58,462 1,026,000 199,500 2,907,000 €49,692 273,600 Reserved Lavida 29-10-2026 13-11-2026
+121 315 3rd Floor Studio 38 58,000 2,204,000 €37,675 661,200 128,567 1,873,400 €32,024 176,320 Reserved The Home 24-10-2026 08-11-2026
+122 316 3rd Floor One Bedroom 65 56,000 3,640,000 €62,222 1,092,000 212,333 3,094,000 €52,889 291,200 Reserved Lavida 23-11-2026 08-12-2026
+123 317 3rd Floor Two Bedrooms 80 57,000 4,560,000 €77,949 1,368,000 266,000 3,876,000 €66,256 364,800 Reserved Lavida 24-10-2026 08-11-2026
+124 318 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 27-11-2026 12-12-2026
+125 319 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 26-11-2026
+126 320 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+127 321 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold lavida 07-11-2026
+128 322 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 26-10-2026 10-11-2026
+129 323 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved lavida 05-11-2026 20-11-2026
+130 324 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold Lavida 19-11-2026
+131 325 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold Lavida 17-11-2026
+132 326 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold Lavida 17-11-2026
+133 327 3rd Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved Lavida 27-10-2026 11-11-2026
+134 328 3rd Floor One Bedroom 67 58,000 3,886,000 €66,427 1,165,800 226,683 3,303,100 €56,463 310,880 Reserved The Home 16-11-2026 01-12-2026
+135 401 4th Floor Studio 30 56,000 1,680,000 €28,718 504,000 98,000 1,428,000 €24,410 134,400 Reserved The Home 22-10-2026 06-11-2026
+136 402 4th Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Sold The Home
+137 403 4th Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+138 404 4th Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+139 405 4th Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+140 406 4th Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Reserved Lavida 26-10-2026 10-11-2026
+141 407 4th Floor One Bedroom 57 56,000 3,192,000 €54,564 957,600 186,200 2,713,200 €46,379 255,360 Available
+142 408 4th Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Sold The Home 23-11-2026
+143 409 4th Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Sold The Home 23-11-2026
+144 410 4th Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+145 411 4th Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Reserved The Home 14-11-2026 29-11-2026
+146 412 4th Floor One Bedroom 57 55,000 3,135,000 €53,590 940,500 182,875 2,664,750 €45,551 250,800 Available
+147 413 4th Floor One Bedroom 60 55,000 3,300,000 €56,410 990,000 192,500 2,805,000 €47,949 264,000 Available
+FOURTH FLOOR | الدور الرابع
+The Home Development · Solaria · Partners Price List · Page 4 of 5
+
+-- 4 of 5 --
+
+MAINT. 8%
+صيانة
+No
+م
+Unit
+الوحدة
+Floor
+الدور
+Type
+النوع
+Area m²
+المساحة
+Price / m²
+سعر المتر
+Price EGP
+السعر بالجنيه
+Price EUR
+السعر باليورو
+Down
+Payment
+المقدم
+Quarterly ×12
+القسط الربع سنوي
+Cash EGP
+كاش بالجنيه
+Cash EUR
+كاش باليورو
+8% Deposit
+وديعة	8 %
+Status
+الحالة
+Sold / Reserved by
+جهة البيع
+Issue Date
+تاريخ الحجز	/	البيع
+Expiry Date
+تاريخ انتهاء الحجز
+UNIT DETAILS | بيانات الوحدة 30% DP + 3 YEARS
+مقدم	30	%	و3	سنوات
+CASH -15%
+كاش بخصم	15 % RESERVATION | بيانات الحجز
+148 414 4th Floor One Bedroom 60 57,000 3,420,000 €58,462 1,026,000 199,500 2,907,000 €49,692 273,600 Available
+149 415 4th Floor Studio 38 58,000 2,204,000 €37,675 661,200 128,567 1,873,400 €32,024 176,320 Reserved The Home 24-10-2026 08-11-2026
+150 416 4th Floor One Bedroom 65 56,000 3,640,000 €62,222 1,092,000 212,333 3,094,000 €52,889 291,200 Reserved The Home 16-11-2026 01-12-2026
+151 417 4th Floor Two Bedrooms 80 57,000 4,560,000 €77,949 1,368,000 266,000 3,876,000 €66,256 364,800 Sold lavida 07-11-2026
+152 418 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+153 419 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+154 420 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+155 421 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+156 422 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+157 423 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 22-10-2026 06-11-2026
+158 424 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+159 425 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 23-11-2026
+160 426 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Reserved The Home 01-11-2026 16-11-2026
+161 427 4th Floor One Bedroom 58 58,000 3,364,000 €57,504 1,009,200 196,233 2,859,400 €48,879 269,120 Sold The Home 04-11-2026
+162 428 4th Floor One Bedroom 67 58,000 3,886,000 €66,427 1,165,800 226,683 3,303,100 €56,463 310,880 Available
+1,650,000 €28,205 1,402,500 €23,974
+8,973 504,603,000 €8,625,694
+Signature: ____________________ Signature: ____________________
+4. EUR prices are indicative at EUR 1 = EGP 58.50; contracts are priced in EGP. األسعار باليورو استرشادية بسعر	58.50	جنيه لليورو، والتعاقد بالجنيه المصري	.
+5. A reservation is held for 15 days from its issue date; after the expiry date the unit may be released
+for sale unless a contract is signed. مدة الحجز	15	يوم من تاريخ الحجز، وبعد تاريخ االنتهاء يحق للشركة طرح الوحدة للبيع ما لم يتم التعاقد	.
+Sales Director / Nooreddine Heshmat Financial Manager / Michael Alber
+1. Payment plan: 30% down payment, balance over 3 years in 12 equal quarterly installments; the first
+installment is due 3 months after contract signature. خطة السداد	:	30	%	مقدم، والباقي على	3	سنوات في	12	قسط ربع سنوي متساوي، يستحق أولها بعد	3	شهور من التعاقد	.
+2. Cash payment: 15% discount on the unit price. السداد الكاش	:	خصم	15	%	من سعر الوحدة	.
+3. Maintenance deposit: 8% of the unit price, not included in the price, payable before handover.
+Handover within 2 years from contract. وديعة الصيانة	:8	%	من سعر الوحدة، غير شاملة في السعر، وتُسدد قبل االستالم	.	واالستالم خالل سنتين من التعاقد	.
+162 UNITS · FROM | تبدأ من
+TOTAL | اإلجمالي
+NOTES مالحظات
+The Home Development · Solaria · Partners Price List · Page 5 of 5
+
+-- 5 of 5 --
+

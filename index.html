@@ -21,12 +21,6 @@
         </a>
         <div class="header-actions">
           <span class="header-note"><i aria-hidden="true"></i> دليل مشروعات الشركة</span>
-          <button class="developer-open-button" id="developer-open-button" type="button" aria-label="فتح وضع المطور مباشرة" title="فتح وضع المطور">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M13 2 4.5 13.2h6L10 22l9.5-12.2h-6L13 2Z"></path>
-            </svg>
-            <span>وضع المطور</span>
-          </button>
           <button class="admin-open-button" id="admin-open-button" type="button" aria-label="فتح لوحة التحكم" title="لوحة التحكم">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 20l4.1-1 9.95-9.95a2.12 2.12 0 0 0-3-3L5.1 16 4 20Z"></path>
@@ -75,25 +69,10 @@
 
           <section class="units-section" aria-labelledby="units-heading">
             <div class="units-heading-row">
-              <div><p class="eyebrow">اختيار الوحدة</p><h2 id="units-heading">الوحدات المتاحة</h2></div>
+              <div><p class="eyebrow">اختيار الوحدة</p><h2 id="units-heading">كل وحدات المشروع</h2></div>
               <div class="unit-mode-actions">
                 <span class="results-count" id="unit-results-count"></span>
-                <button class="unit-mode-toggle" id="unit-mode-toggle" type="button" aria-pressed="false">
-                  <span id="unit-mode-label">عرض كل الوحدات</span>
-                  <strong id="unit-mode-count">—</strong>
-                </button>
               </div>
-            </div>
-            <div class="developer-status-toolbar" id="developer-status-toolbar" hidden>
-              <div class="developer-status-summary">
-                <strong id="developer-change-count">0 تعديلات</strong>
-                <span>اضغط حالة الوحدة لتغييرها</span>
-              </div>
-              <div class="developer-status-actions">
-                <button class="developer-save-button" id="developer-save-button" type="button" disabled>حفظ التغييرات</button>
-                <button class="developer-exit-button" id="developer-exit-button" type="button">خروج من وضع التحرير</button>
-              </div>
-              <p class="developer-status-feedback" id="developer-status-feedback" role="status" hidden></p>
             </div>
             <div class="unit-search-row">
               <label class="unit-search">
@@ -205,8 +184,6 @@
             <label>ملف السعر القائمة
               <input id="admin-import-file" type="file" accept=".xlsx,.xls,.csv,.json">
             </label>
-            <label>نسبة التحميل %<input id="admin-import-loading-rate" type="number" min="0" max="100" value="0"></label>
-            <label>وديعة الصيانة %<input id="admin-import-maintenance-rate" type="number" min="0" max="100" value="0"></label>
           </div>
           <button class="admin-primary-button" id="admin-import-button" type="button">استيراد وإنشاء المشروع</button>
         </section>
@@ -224,9 +201,6 @@
             <label>اسم المشروع<input id="admin-project-name" type="text"></label>
             <label>مقدم الوحدة %<input id="admin-down-payment" type="number" min="0" max="100"></label>
             <label>خصم الكاش %<input id="admin-cash-discount" type="number" min="0" max="100"></label>
-            <label>رسوم الصيانة %<input id="admin-maintenance-rate" type="number" min="0" max="100"></label>
-            <label>نسبة التحميل %<input id="admin-loading-rate" type="number" min="0" max="100"></label>
-            <label>وديعة الصيانة %<input id="admin-maintenance-deposit" type="number" min="0" max="100"></label>
             <label>سنوات السداد<input id="admin-years" type="number" min="1"></label>
             <label>دفعات سنويًا<input id="admin-payments-per-year" type="number" min="1"></label>
           </div>
@@ -238,14 +212,6 @@
             <label>رقم الوحدة<input id="admin-unit-number" type="text"></label>
             <label>المساحة م²<input id="admin-unit-area" type="number" min="0" step="0.01"></label>
             <label>النوع<input id="admin-unit-type" type="text"></label>
-            <label>الحالة
-              <select id="admin-unit-status">
-                <option value="متاحة">متاحة</option>
-                <option value="محجوزة">محجوزة</option>
-                <option value="مباعة">مباعة</option>
-                <option value="موقوفة">موقوفة</option>
-              </select>
-            </label>
             <label>الدور<input id="admin-unit-floor" type="text"></label>
             <label>المبنى<input id="admin-unit-building" type="text"></label>
             <label>الإطلالة<input id="admin-unit-view" type="text"></label>
