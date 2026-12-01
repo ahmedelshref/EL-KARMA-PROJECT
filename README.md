@@ -8,11 +8,12 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 - The default unit view and project summary show only units marked `متاحة`. The mode button switches to every unit and back.
 - The project picker, unit search, unit details, and confirmed local plan images work without a backend.
 - Unit details can share a plan image through the device share sheet when supported, or download it for manual attachment. The unit message is formatted as copy-ready icon-led rows, includes available unit facts and payment amounts, and labels missing local details rather than guessing.
+- A persistent button at the bottom of each unit's details dialog copies its available facts and complete payment breakdown as a formatted, emoji-led message.
 - Unit payment breakdowns use the unit's pre-discount price and the project's recorded rates/term; installments are shown at the recorded cadence (monthly or quarterly) and are marked estimated. A delivery date is shown when present; the current snapshot has no delivery dates and asks sales to confirm.
 - The header uses a local El Karma mark. CSS entrance and hover animations stay subtle and respect the device's `prefers-reduced-motion` setting.
 - Six quiet background cards cycle through every project name; each card drops out before the next name enters, and the cycle stops when reduced motion is requested.
 - The unit grid uses one column up to 480px, two from 481–900px, three from 901–1199px, and four from 1200px. Unit details switch to a single column through 900px, and short landscape viewports use a compact landing layout.
-- `data.js` is a minified local snapshot refreshed from the latest project folders on 2026-11-29: 12 projects and 1489 units, including the fields available in each verified source.
+- `data.js` is a minified local snapshot refreshed from the latest project sources on 2026-12-01: 13 projects and 1522 units, including the fields available in each verified source.
 - The directory is not connected to the CRM or a live price-list API. Verify local prices and availability before using the information externally.
 
 ## Verification

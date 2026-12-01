@@ -130,13 +130,16 @@
           </div>
         </section>
       </div>
-      <div class="unit-actions" aria-label="مشاركة تفاصيل الوحدة">
-        <button class="unit-action-button" id="unit-plan-action" type="button" hidden>تنزيل / مشاركة المخطط</button>
-        <button class="unit-action-button unit-action-secondary" id="unit-details-action" type="button">مشاركة تفاصيل الوحدة وخطة السداد</button>
+      <div class="unit-dialog-footer">
+        <p class="dialog-disclaimer">بيانات المعاينة محلية وليست متصلة بمصدر الأسعار المباشر.</p>
+        <p class="unit-action-feedback" id="unit-action-feedback" role="status" aria-live="polite" hidden></p>
+        <textarea class="unit-message-preview" id="unit-message-preview" aria-label="رسالة الوحدة الجاهزة للنسخ" readonly hidden></textarea>
+        <div class="unit-actions" aria-label="إجراءات تفاصيل الوحدة">
+          <button class="unit-action-button" id="unit-copy-details-action" type="button">📋 نسخ بيانات الوحدة وخطة السداد</button>
+          <button class="unit-action-button" id="unit-plan-action" type="button" hidden>تنزيل / مشاركة المخطط</button>
+          <button class="unit-action-button unit-action-secondary" id="unit-details-action" type="button">مشاركة تفاصيل الوحدة وخطة السداد</button>
+        </div>
       </div>
-      <p class="unit-action-feedback" id="unit-action-feedback" role="status" aria-live="polite" hidden></p>
-      <textarea class="unit-message-preview" id="unit-message-preview" aria-label="رسالة الوحدة الجاهزة للنسخ" readonly hidden></textarea>
-      <p class="dialog-disclaimer">بيانات المعاينة محلية وليست متصلة بمصدر الأسعار المباشر.</p>
     </dialog>
 
     <dialog class="dialog unit-sheet-dialog" id="unit-sheet-dialog" aria-labelledby="unit-sheet-title">

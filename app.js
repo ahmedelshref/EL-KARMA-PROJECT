@@ -560,6 +560,7 @@ const unitPlanImage = document.querySelector("#unit-plan-image");
 const unitPlanReuseNote = document.querySelector("#unit-plan-reuse-note");
 const planUnavailable = document.querySelector("#plan-unavailable");
 const unitPlanAction = document.querySelector("#unit-plan-action");
+const unitCopyDetailsAction = document.querySelector("#unit-copy-details-action");
 const unitDetailsAction = document.querySelector("#unit-details-action");
 const unitActionFeedback = document.querySelector("#unit-action-feedback");
 const unitMessagePreview = document.querySelector("#unit-message-preview");
@@ -675,6 +676,18 @@ function getInstallmentFrequency(paymentsPerYear) {
   return "لكل دفعة";
 }
 
+function getInstallmentCadence(paymentsPerYear) {
+  if (paymentsPerYear === 12) return "شهريًا";
+  if (paymentsPerYear === 4) return "ربع سنوي";
+  return `${formatNumber(paymentsPerYear)} دفعات سنويًا`;
+}
+
+function getInstallmentAmountLabel(paymentsPerYear) {
+  if (paymentsPerYear === 12) return "القسط الشهري";
+  if (paymentsPerYear === 4) return "القسط ربع السنوي";
+  return "قيمة الدفعة";
+}
+
 function formatYears(value) {
   if (value === 1) return "سنة";
   if (value === 2) return "سنتان";
@@ -694,6 +707,28 @@ function formatInstallmentCount(value) {
 
 function getProjectDeliveryDate(project) {
   return project.deliveryDate || "يُرجى تأكيده من الشركة";
+}
+
+async function copyTextToClipboard(text) {
+  if (window.isSecureContext && navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.append(textarea);
+  textarea.select();
+  let copied = false;
+  try {
+    copied = document.execCommand("copy");
+  } finally {
+    textarea.remove();
+  }
+  if (!copied) throw new Error("Clipboard copy command was not successful.");
 }
 
 function addOrbitCards() {
@@ -1128,12 +1163,12 @@ function openUnitDetails(unit) {
 
 function renderUnitPaymentDetails(target, project, unit) {
   target.replaceChildren();
+  const summary = calculateUnitPayment(unit, project.paymentPlan);
   const title = document.createElement("p");
   title.className = "eyebrow";
   title.textContent = "تفاصيل السداد لهذه الوحدة";
   target.append(title);
 
-  const summary = calculateUnitPayment(unit, project.paymentPlan);
   if (!summary) {
     const unavailable = document.createElement("p");
     unavailable.className = "payment-calculation-note";
@@ -1145,10 +1180,8 @@ function renderUnitPaymentDetails(target, project, unit) {
       [`سعر الكاش بعد خصم ${formatNumber(summary.cashDiscountRate)}%`, formatPrice(summary.cashPrice)],
       [`قيمة خصم الكاش (${formatNumber(summary.cashDiscountRate)}%)`, formatPrice(summary.cashDiscountAmount)],
       ["المتبقي للتقسيط بعد المقدم", formatPrice(summary.installmentBalance)],
-      [
-        "القسط الشهري",
-        formatPrice(summary.monthlyInstallment),
-      ],
+      [getInstallmentAmountLabel(summary.paymentsPerYear), formatPrice(summary.installmentAmount)],
+      ["عدد الأقساط", formatInstallmentCount(summary.installmentCount)],
       ["مدة السداد", formatYears(summary.years)],
     ];
 
@@ -1191,7 +1224,7 @@ function buildUnitMessage(project, unit) {
     ["🏠", "نوع الوحدة", displayValue(unit.type)],
     ["📐", "المساحة الإجمالية", hasNumber(unit.area) && Number(unit.area) > 0 ? `${formatNumber(unit.area)} م²` : "غير متوفرة في البيانات المحلية"],
     ["🪜", "الطابق", displayValue(getEffectiveUnitFloor(unit))],
-    ["🌅", "الإطلالة", formatView(unit.view)],
+    ["🌅", "الإطلالة", displayValue(unit.view)],
     ["📏", "سعر المتر", hasNumber(unit.meterPrice) && Number(unit.meterPrice) > 0 ? formatPrice(unit.meterPrice) : "غير متوفر في البيانات المحلية"],
     ["🚚", "موعد تسليم المشروع", getProjectDeliveryDate(project)],
   ];
@@ -1210,21 +1243,22 @@ function buildUnitMessage(project, unit) {
         `📉 *خصم الكاش (${formatNumber(summary.cashDiscountRate)}%):* ${formatPrice(summary.cashDiscountAmount)}`,
         `💰 *سعر الكاش بعد الخصم:* ${formatPrice(summary.cashPrice)}`,
         `🧾 *المتبقي للتقسيط بعد المقدم:* ${formatPrice(summary.installmentBalance)}`,
-        `📅 *القسط الشهري:* ${formatPrice(summary.monthlyInstallment)}`,
+      `📆 *دورية الأقساط:* ${getInstallmentCadence(summary.paymentsPerYear)}`,
+      `🔢 *عدد الأقساط:* ${formatInstallmentCount(summary.installmentCount)}`,
+      `💵 *${getInstallmentAmountLabel(summary.paymentsPerYear)}:* ${formatPrice(summary.installmentAmount)}`,
         `⏳ *مدة السداد:* ${formatYears(summary.years)}`,
       ]
     : ["⚠️ تعذر حساب تفاصيل السداد؛ راجع سعر الوحدة وخطة المشروع المسجلة."];
 
   return [
     "🏘️ *EL KARMA | تفاصيل الوحدة*",
-    "━━━━━━━━━━━━━━━━━━━━",
+    "✨ ━━━━━━━━━━━━━━━━━━━━",
     ...details.map(([icon, label, value]) => `${icon} *${label}:* ${value}`),
-    "",
     "💳 *خطة السداد*",
-    "━━━━━━━━━━━━━━━━━━━━",
+    "✨ ━━━━━━━━━━━━━━━━━━━━",
     `💵 *سعر الوحدة قبل الخصم:* ${price}`,
     ...paymentDetails,
-    "",
+    "✨ ━━━━━━━━━━━━━━━━━━━━",
     "⚠️ الأسعار تخضع للتأكيد وقت الحجز.",
   ].join("\n");
 }
@@ -1462,6 +1496,20 @@ async function openUnitShareSheet() {
 
 async function shareUnitDetails() {
   await openUnitShareSheet();
+}
+
+async function copyUnitDetails() {
+  if (!selectedProject || !activeUnit) return;
+
+  unitCopyDetailsAction.disabled = true;
+  try {
+    await copyTextToClipboard(buildUnitMessage(selectedProject, activeUnit));
+    setUnitActionFeedback("تم نسخ بيانات الوحدة كاملة مع خطة السداد.");
+  } catch {
+    setUnitActionFeedback("تعذر نسخ البيانات تلقائيًا. تحقق من صلاحية الحافظة وحاول مرة أخرى.", true);
+  } finally {
+    unitCopyDetailsAction.disabled = false;
+  }
 }
 
 function loadJsPDF() {
@@ -1953,6 +2001,7 @@ document.querySelector("#unit-search").addEventListener("input", () => {
 document.querySelector("#unit-sort").addEventListener("change", () => {
   renderUnits();
 });
+unitCopyDetailsAction.addEventListener("click", copyUnitDetails);
 unitDetailsAction.addEventListener("click", shareUnitDetails);
 unitPlanAction.addEventListener("click", shareUnitPlan);
 document.querySelector("#download-unit-sheet").addEventListener("click", downloadUnitShareSheet);
