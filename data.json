@@ -3295,7 +3295,7 @@
         "floor": "الأول علوي",
         "price": 1488000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-103",
@@ -3339,7 +3339,7 @@
         "floor": "الأول علوي",
         "price": 1272000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-107-A",
@@ -3361,7 +3361,7 @@
         "floor": "الأول علوي",
         "price": 1170000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-108",
@@ -3438,7 +3438,7 @@
         "floor": "الثاني علوي",
         "price": 1392000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-202",
@@ -3460,7 +3460,7 @@
         "floor": "الثاني علوي",
         "price": 1416000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-204",
@@ -3493,7 +3493,7 @@
         "floor": "الثاني علوي",
         "price": 1272000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-207",
@@ -3548,7 +3548,7 @@
         "floor": "الثاني علوي",
         "price": 3770000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-212",
@@ -3581,7 +3581,7 @@
         "floor": "الثالث علوي",
         "price": 1392000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-302",
@@ -3603,7 +3603,7 @@
         "floor": "الثالث علوي",
         "price": 1416000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-304",
@@ -3724,7 +3724,7 @@
         "floor": "الرابع علوي",
         "price": 1392000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-402",
@@ -3735,7 +3735,7 @@
         "floor": "الرابع علوي",
         "price": 1488000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-403",
@@ -3746,7 +3746,7 @@
         "floor": "الرابع علوي",
         "price": 1416000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-404",
@@ -3757,7 +3757,7 @@
         "floor": "الرابع علوي",
         "price": 1488000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-405",
@@ -3779,7 +3779,7 @@
         "floor": "الرابع علوي",
         "price": 1272000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-407-A",
@@ -3790,7 +3790,7 @@
         "floor": "الرابع علوي",
         "price": 1170000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-407-B",
@@ -3801,7 +3801,7 @@
         "floor": "الرابع علوي",
         "price": 1170000,
         "building": "A",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A-408",
@@ -4043,7 +4043,7 @@
         "floor": "الأول علوي",
         "price": 1896000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-102",
@@ -4098,7 +4098,7 @@
         "floor": "الأول علوي",
         "price": 1176000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-105-B",
@@ -4131,7 +4131,7 @@
         "floor": "الأول علوي",
         "price": 2314000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-108",
@@ -4208,7 +4208,7 @@
         "floor": "الأول علوي",
         "price": 1488000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-201",
@@ -4252,7 +4252,7 @@
         "floor": "الثاني علوي",
         "price": 960000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-204",
@@ -4274,7 +4274,7 @@
         "floor": "الثاني علوي",
         "price": 1176000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-205-B",
@@ -4285,7 +4285,7 @@
         "floor": "الثاني علوي",
         "price": 2834000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-206",
@@ -4296,7 +4296,7 @@
         "floor": "الثاني علوي",
         "price": 2314000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-207",
@@ -4307,7 +4307,7 @@
         "floor": "الثاني علوي",
         "price": 2314000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-208",
@@ -4340,7 +4340,7 @@
         "floor": "الثاني علوي",
         "price": 2314000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-211",
@@ -4384,7 +4384,7 @@
         "floor": "الثاني علوي",
         "price": 1488000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-301",
@@ -4395,7 +4395,7 @@
         "floor": "الثالث علوي",
         "price": 1896000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-302",
@@ -4406,7 +4406,7 @@
         "floor": "الثالث علوي",
         "price": 1488000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-303-A",
@@ -4461,7 +4461,7 @@
         "floor": "الثالث علوي",
         "price": 2834000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-306",
@@ -4472,7 +4472,7 @@
         "floor": "الثالث علوي",
         "price": 2314000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-307",
@@ -4527,7 +4527,7 @@
         "floor": "الثالث علوي",
         "price": 1170000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-312",
@@ -4571,7 +4571,7 @@
         "floor": "الرابع علوي",
         "price": 1896000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-402",
@@ -4582,7 +4582,7 @@
         "floor": "الرابع علوي",
         "price": 1488000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-403-A",
@@ -4593,7 +4593,7 @@
         "floor": "الرابع علوي",
         "price": 960000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-403-B",
@@ -4604,7 +4604,7 @@
         "floor": "الرابع علوي",
         "price": 960000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-404",
@@ -4659,7 +4659,7 @@
         "floor": "الرابع علوي",
         "price": 2314000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير موضح في البرايس ليست"
       },
       {
         "number": "B-408",
@@ -4670,7 +4670,7 @@
         "floor": "الرابع علوي",
         "price": 1170000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-409",
@@ -4681,7 +4681,7 @@
         "floor": "الرابع علوي",
         "price": 1170000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-410",
@@ -4703,7 +4703,7 @@
         "floor": "الرابع علوي",
         "price": 1170000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B-412",
@@ -4736,7 +4736,7 @@
         "floor": "الرابع علوي",
         "price": 1488000,
         "building": "B",
-        "status": "متاحة"
+        "status": "غير متاحة"
       }
     ]
   },
@@ -5432,7 +5432,7 @@
         "meterPrice": 22000,
         "floor": "حمام السباحة",
         "price": 1848000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "09P-E",
@@ -5642,7 +5642,7 @@
         "meterPrice": 22000,
         "floor": "الدور الأرضي",
         "price": 1650000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "12G-B",
@@ -5672,7 +5672,7 @@
         "meterPrice": 22000,
         "floor": "الدور الأرضي",
         "price": 1650000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "15G-B",
@@ -5742,7 +5742,7 @@
         "meterPrice": 21000,
         "floor": "الدور الأرضي",
         "price": 1932000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "21G-D",
@@ -6082,7 +6082,7 @@
         "meterPrice": 23000,
         "floor": "الدور الأول العلوي",
         "price": 2024000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "113B",
@@ -6102,7 +6102,7 @@
         "meterPrice": 23000,
         "floor": "الدور الأول العلوي",
         "price": 2024000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "115B",
@@ -6112,7 +6112,7 @@
         "meterPrice": 23000,
         "floor": "الدور الأول العلوي",
         "price": 2024000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "116B",
@@ -7392,7 +7392,7 @@
         "meterPrice": 23000,
         "floor": "الدور الرابع العلوي",
         "price": 2024000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "412B",
@@ -7422,7 +7422,7 @@
         "meterPrice": 23000,
         "floor": "الدور الرابع العلوي",
         "price": 2024000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "415B",
@@ -7432,7 +7432,7 @@
         "meterPrice": 23000,
         "floor": "الدور الرابع العلوي",
         "price": 2024000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "416B",
@@ -7452,7 +7452,7 @@
         "meterPrice": 22000,
         "floor": "الدور الرابع العلوي",
         "price": 1936000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "418C",
@@ -7462,7 +7462,7 @@
         "meterPrice": 22000,
         "floor": "الدور الرابع العلوي",
         "price": 1936000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "419C",
@@ -7472,7 +7472,7 @@
         "meterPrice": 22000,
         "floor": "الدور الرابع العلوي",
         "price": 2310000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "420C",
@@ -7482,7 +7482,7 @@
         "meterPrice": 22000,
         "floor": "الدور الرابع العلوي",
         "price": 1936000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "421D",
@@ -7771,7 +7771,7 @@
         "price": 3360000,
         "rowNumber": 16,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "104",
@@ -7807,7 +7807,7 @@
         "price": 3360000,
         "rowNumber": 19,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "201",
@@ -7843,7 +7843,7 @@
         "price": 3360000,
         "rowNumber": 23,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "204",
@@ -7879,7 +7879,7 @@
         "price": 3360000,
         "rowNumber": 26,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "301",
@@ -7951,7 +7951,7 @@
         "price": 3360000,
         "rowNumber": 33,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "401",
@@ -8132,7 +8132,7 @@
         "price": 2125000,
         "rowNumber": 13,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "G02",
@@ -8156,7 +8156,7 @@
         "price": 2500000,
         "rowNumber": 15,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "G04",
@@ -8168,7 +8168,7 @@
         "price": 2500000,
         "rowNumber": 16,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "G05",
@@ -8180,7 +8180,7 @@
         "price": 2750000,
         "rowNumber": 17,
         "sheet": "Sheet1",
-        "status": "محجوزة"
+        "status": "متاحة"
       },
       {
         "number": "G06",
@@ -8192,7 +8192,7 @@
         "price": 2125000,
         "rowNumber": 18,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "G07",
@@ -8240,7 +8240,7 @@
         "price": 2565000,
         "rowNumber": 23,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "ا\\103",
@@ -8252,7 +8252,7 @@
         "price": 1690000,
         "rowNumber": 24,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "103\\ب",
@@ -8264,7 +8264,7 @@
         "price": 1560000,
         "rowNumber": 25,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "104\\ا",
@@ -8276,7 +8276,7 @@
         "price": 1690000,
         "rowNumber": 26,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "104\\ب",
@@ -8288,7 +8288,7 @@
         "price": 1560000,
         "rowNumber": 27,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "105",
@@ -8300,7 +8300,7 @@
         "price": 2565000,
         "rowNumber": 28,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "106",
@@ -8360,7 +8360,7 @@
         "price": 3240000,
         "rowNumber": 34,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "203",
@@ -8456,7 +8456,7 @@
         "price": 3240000,
         "rowNumber": 43,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "303",
@@ -8492,7 +8492,7 @@
         "price": 3240000,
         "rowNumber": 46,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "306",
@@ -8552,7 +8552,7 @@
         "price": 2565000,
         "rowNumber": 52,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "ا\\403",
@@ -8564,7 +8564,7 @@
         "price": 1690000,
         "rowNumber": 53,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "403\\ب",
@@ -8576,7 +8576,7 @@
         "price": 1560000,
         "rowNumber": 54,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "404\\ا",
@@ -8588,7 +8588,7 @@
         "price": 1690000,
         "rowNumber": 55,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "404\\ب",
@@ -8612,7 +8612,7 @@
         "price": 2565000,
         "rowNumber": 57,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "406",
@@ -8673,7 +8673,7 @@
         "price": 1080000,
         "rowNumber": 5,
         "sheet": "Sheet1",
-        "status": "محجوزة"
+        "status": "متاحة"
       },
       {
         "number": "B002",
@@ -8733,7 +8733,7 @@
         "price": 960000,
         "rowNumber": 10,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B007",
@@ -8757,7 +8757,7 @@
         "price": 1080000,
         "rowNumber": 12,
         "sheet": "Sheet1",
-        "status": "محجوزة"
+        "status": "متاحة"
       },
       {
         "number": "B01",
@@ -8853,7 +8853,7 @@
         "price": 1215000,
         "rowNumber": 21,
         "sheet": "Sheet1",
-        "status": "محجوزة"
+        "status": "متاحة"
       },
       {
         "number": "G1",
@@ -8949,7 +8949,7 @@
         "price": 2450000,
         "rowNumber": 31,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "102",
@@ -8961,7 +8961,7 @@
         "price": 2625000,
         "rowNumber": 32,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "103",
@@ -8973,7 +8973,7 @@
         "price": 2625000,
         "rowNumber": 33,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "104",
@@ -8985,7 +8985,7 @@
         "price": 2880000,
         "rowNumber": 34,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "105",
@@ -8997,7 +8997,7 @@
         "price": 1225000,
         "rowNumber": 35,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "106",
@@ -9009,7 +9009,7 @@
         "price": 2880000,
         "rowNumber": 36,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "107",
@@ -9021,7 +9021,7 @@
         "price": 2625000,
         "rowNumber": 37,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "108",
@@ -9033,7 +9033,7 @@
         "price": 1330000,
         "rowNumber": 38,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "109",
@@ -9045,7 +9045,7 @@
         "price": 1295000,
         "rowNumber": 39,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "110",
@@ -9057,7 +9057,7 @@
         "price": 1190000,
         "rowNumber": 40,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "111",
@@ -9069,7 +9069,7 @@
         "price": 1260000,
         "rowNumber": 41,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "201",
@@ -9081,7 +9081,7 @@
         "price": 2450000,
         "rowNumber": 43,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "202",
@@ -9093,7 +9093,7 @@
         "price": 2625000,
         "rowNumber": 44,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "203",
@@ -9105,7 +9105,7 @@
         "price": 2625000,
         "rowNumber": 45,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "204",
@@ -9117,7 +9117,7 @@
         "price": 2880000,
         "rowNumber": 46,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "205",
@@ -9129,7 +9129,7 @@
         "price": 1225000,
         "rowNumber": 47,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "206",
@@ -9141,7 +9141,7 @@
         "price": 2880000,
         "rowNumber": 48,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "207A",
@@ -9177,7 +9177,7 @@
         "price": 1330000,
         "rowNumber": 51,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "209",
@@ -9189,7 +9189,7 @@
         "price": 1295000,
         "rowNumber": 52,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "210",
@@ -9201,7 +9201,7 @@
         "price": 1190000,
         "rowNumber": 53,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "211",
@@ -9213,7 +9213,7 @@
         "price": 1260000,
         "rowNumber": 54,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "301",
@@ -9225,7 +9225,7 @@
         "price": 2450000,
         "rowNumber": 56,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "302",
@@ -9237,7 +9237,7 @@
         "price": 2625000,
         "rowNumber": 57,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "303",
@@ -9249,7 +9249,7 @@
         "price": 2625000,
         "rowNumber": 58,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "304",
@@ -9261,7 +9261,7 @@
         "price": 2880000,
         "rowNumber": 59,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "305",
@@ -9273,7 +9273,7 @@
         "price": 1225000,
         "rowNumber": 60,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "306",
@@ -9285,7 +9285,7 @@
         "price": 2880000,
         "rowNumber": 61,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "307",
@@ -9297,7 +9297,7 @@
         "price": 2625000,
         "rowNumber": 62,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "308",
@@ -9309,7 +9309,7 @@
         "price": 1330000,
         "rowNumber": 63,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "309",
@@ -9321,7 +9321,7 @@
         "price": 1295000,
         "rowNumber": 64,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "310",
@@ -9333,7 +9333,7 @@
         "price": 1190000,
         "rowNumber": 65,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "311",
@@ -9345,7 +9345,7 @@
         "price": 1260000,
         "rowNumber": 66,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "401",
@@ -9357,7 +9357,7 @@
         "price": 2450000,
         "rowNumber": 68,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "402A",
@@ -9417,7 +9417,7 @@
         "price": 2880000,
         "rowNumber": 73,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "405",
@@ -9429,7 +9429,7 @@
         "price": 1225000,
         "rowNumber": 74,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "406",
@@ -9441,7 +9441,7 @@
         "price": 2880000,
         "rowNumber": 75,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "407A",
@@ -9477,7 +9477,7 @@
         "price": 1330000,
         "rowNumber": 78,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "409",
@@ -9489,7 +9489,7 @@
         "price": 1295000,
         "rowNumber": 79,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "410",
@@ -9501,7 +9501,7 @@
         "price": 1190000,
         "rowNumber": 80,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "411",
@@ -9513,7 +9513,7 @@
         "price": 1260000,
         "rowNumber": 81,
         "sheet": "Sheet1",
-        "status": "متاحة"
+        "status": "غير متاحة"
       }
     ]
   },
@@ -9773,7 +9773,7 @@
         "rowNumber": 23,
         "sourceLine": "p1-l23",
         "confidence": "high",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "17",
@@ -10268,7 +10268,7 @@
         "meterPrice": 39000,
         "floor": "الدور الأول العلوي",
         "price": 1950000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "18",
@@ -10408,7 +10408,7 @@
         "meterPrice": 39000,
         "floor": "الدور الثاني العلوي",
         "price": 1950000,
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "32",
@@ -10558,7 +10558,7 @@
         "meterPrice": 39000,
         "floor": "الدور الثالث العلوي",
         "price": 1794000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "غير متاحة"
       },
       {
         "number": "47",
@@ -10578,7 +10578,7 @@
         "meterPrice": 39000,
         "floor": "الدور الثالث العلوي",
         "price": 1872000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "غير متاحة"
       },
       {
         "number": "49",
@@ -10588,7 +10588,7 @@
         "meterPrice": 39000,
         "floor": "الدور الثالث العلوي",
         "price": 1911000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "غير متاحة"
       },
       {
         "number": "50",
@@ -10618,7 +10618,7 @@
         "meterPrice": 39000,
         "floor": "الدور الثالث العلوي",
         "price": 2028000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "غير متاحة"
       },
       {
         "number": "53",
@@ -10628,7 +10628,7 @@
         "meterPrice": 39000,
         "floor": "الدور الثالث العلوي",
         "price": 2067000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "54",
@@ -10638,7 +10638,7 @@
         "meterPrice": 40000,
         "floor": "الدور الثالث العلوي",
         "price": 2160000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "55",
@@ -12213,7 +12213,7 @@
         "price": 4680000,
         "building": "A",
         "floor": "First Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A119",
@@ -12752,7 +12752,7 @@
         "price": 1750000,
         "building": "B",
         "floor": "First Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B129",
@@ -12763,7 +12763,7 @@
         "price": 1750000,
         "building": "B",
         "floor": "First Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B130",
@@ -12774,7 +12774,7 @@
         "price": 1750000,
         "building": "B",
         "floor": "First Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B131",
@@ -13830,7 +13830,7 @@
         "price": 1875000,
         "building": "B",
         "floor": "Second Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B227",
@@ -13852,7 +13852,7 @@
         "price": 1875000,
         "building": "B",
         "floor": "Second Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B229",
@@ -13863,7 +13863,7 @@
         "price": 1875000,
         "building": "B",
         "floor": "Second Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B230",
@@ -13874,7 +13874,7 @@
         "price": 1875000,
         "building": "B",
         "floor": "Second Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "B231",
@@ -14094,7 +14094,7 @@
         "price": 4680000,
         "building": "C",
         "floor": "Second Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "C215",
@@ -15535,7 +15535,7 @@
         "price": 5200000,
         "building": "A",
         "floor": "Fourth Floor",
-        "status": "متاحة"
+        "status": "غير متاحة"
       },
       {
         "number": "A421",
@@ -16438,7 +16438,7 @@
         "floor": "بدروم",
         "meterPrice": 36000,
         "price": 2592000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "P2",
@@ -16448,7 +16448,7 @@
         "floor": "بدروم",
         "meterPrice": 36000,
         "price": 1872000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "P3",
@@ -16458,7 +16458,7 @@
         "floor": "بدروم",
         "meterPrice": 36000,
         "price": 1728000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "P4",
@@ -16468,7 +16468,7 @@
         "floor": "بدروم",
         "meterPrice": 36000,
         "price": 2520000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "P5",
@@ -16478,7 +16478,7 @@
         "floor": "بدروم",
         "meterPrice": 35000,
         "price": 1225000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "P6",
@@ -16488,7 +16488,7 @@
         "floor": "بدروم",
         "meterPrice": 35000,
         "price": 2100000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "P7",
@@ -16498,7 +16498,7 @@
         "floor": "بدروم",
         "meterPrice": 35000,
         "price": 1960000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "G1",
@@ -16508,7 +16508,7 @@
         "floor": "الدور الأرضي",
         "meterPrice": 37000,
         "price": 2664000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "G2",
@@ -16518,7 +16518,7 @@
         "floor": "الدور الأرضي",
         "meterPrice": 37000,
         "price": 1924000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "G3",
@@ -16528,7 +16528,7 @@
         "floor": "الدور الأرضي",
         "meterPrice": 37000,
         "price": 2590000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "G4",
@@ -16538,7 +16538,7 @@
         "floor": "الدور الأرضي",
         "meterPrice": 36000,
         "price": 1260000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "G5",
@@ -16548,7 +16548,7 @@
         "floor": "الدور الأرضي",
         "meterPrice": 36000,
         "price": 2160000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "G6",
@@ -16558,7 +16558,7 @@
         "floor": "الدور الأرضي",
         "meterPrice": 36000,
         "price": 2016000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "101",
@@ -16568,7 +16568,7 @@
         "floor": "الدور الأول",
         "meterPrice": 38000,
         "price": 5130000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "102",
@@ -16578,7 +16578,7 @@
         "floor": "الدور الأول",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "103",
@@ -16588,7 +16588,7 @@
         "floor": "الدور الأول",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "104",
@@ -16598,7 +16598,7 @@
         "floor": "الدور الأول",
         "meterPrice": 38000,
         "price": 3990000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "غير متاحة"
       },
       {
         "number": "105",
@@ -16608,7 +16608,7 @@
         "floor": "الدور الأول",
         "meterPrice": 37000,
         "price": 2220000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "201",
@@ -16618,7 +16618,7 @@
         "floor": "الدور الثاني",
         "meterPrice": 38000,
         "price": 5130000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "202",
@@ -16628,7 +16628,7 @@
         "floor": "الدور الثاني",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "203",
@@ -16638,7 +16638,7 @@
         "floor": "الدور الثاني",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "204",
@@ -16648,7 +16648,7 @@
         "floor": "الدور الثاني",
         "meterPrice": 38000,
         "price": 3990000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "غير متاحة"
       },
       {
         "number": "205",
@@ -16658,7 +16658,7 @@
         "floor": "الدور الثاني",
         "meterPrice": 37000,
         "price": 2220000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "301",
@@ -16668,7 +16668,7 @@
         "floor": "الدور الثالث",
         "meterPrice": 38000,
         "price": 5130000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "302",
@@ -16678,7 +16678,7 @@
         "floor": "الدور الثالث",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "303",
@@ -16688,7 +16688,7 @@
         "floor": "الدور الثالث",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "304",
@@ -16698,7 +16698,7 @@
         "floor": "الدور الثالث",
         "meterPrice": 38000,
         "price": 3990000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "305",
@@ -16708,7 +16708,7 @@
         "floor": "الدور الثالث",
         "meterPrice": 37000,
         "price": 2220000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "401",
@@ -16718,7 +16718,7 @@
         "floor": "الدور الرابع",
         "meterPrice": 38000,
         "price": 5130000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "402",
@@ -16728,7 +16728,7 @@
         "floor": "الدور الرابع",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "403",
@@ -16738,7 +16738,7 @@
         "floor": "الدور الرابع",
         "meterPrice": 38000,
         "price": 2280000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "404",
@@ -16748,7 +16748,7 @@
         "floor": "الدور الرابع",
         "meterPrice": 38000,
         "price": 3990000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       },
       {
         "number": "405",
@@ -16758,7 +16758,7 @@
         "floor": "الدور الرابع",
         "meterPrice": 37000,
         "price": 2220000,
-        "status": "غير موضح في البرايس ليست"
+        "status": "متاحة"
       }
     ]
   }

@@ -930,13 +930,18 @@ function renderUnitModeControls() {
 }
 
 function isUnitAvailable(unit) {
-  if (unit.isAvailable === true || unit.available === true) return true;
-  const status = String(unit.status ?? unit.availability ?? "")
-    .trim()
-    .toLocaleLowerCase("ar")
-    .replace(/[أإآ]/g, "ا")
-    .replace(/[\s_-]+/g, "");
-  return ["available", "متاح", "متاحة", "متوفر", "متوفرة"].includes(status);
+  const rawStatus = String(unit.status ?? "").trim()
+    ? unit.status
+    : unit.availability;
+  if (rawStatus !== undefined && rawStatus !== null && String(rawStatus).trim()) {
+    const status = String(rawStatus)
+      .trim()
+      .toLocaleLowerCase("ar")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/[\s_-]+/g, "");
+    return ["available", "متاح", "متاحة", "متوفر", "متوفرة"].includes(status);
+  }
+  return unit.isAvailable === true || unit.available === true;
 }
 
 function createUnitCard(unit) {
