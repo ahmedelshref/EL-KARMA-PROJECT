@@ -570,7 +570,7 @@ const sheetShareStatus = document.querySelector("#sheet-share-status");
 let selectedProject = null;
 let activeUnit = null;
 let activePlanImagePath = null;
-let showAvailableOnly = false;
+let showAvailableOnly = true;
 const UNIT_PAGE_SIZE = 36;
 let unitRenderLimit = 0;
 let visibleUnitMatches = [];
@@ -902,6 +902,7 @@ function renderPaymentPlan(target, project, detailed = false) {
 
 function selectProject(project) {
   selectedProject = project;
+  showAvailableOnly = true;
   projectDialog.close();
   landingView.hidden = true;
   showView(projectView);

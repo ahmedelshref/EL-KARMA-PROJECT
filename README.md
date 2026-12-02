@@ -5,7 +5,7 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 ## Current preview
 
 - Open `index.html` directly, or serve this folder with a static HTTP server.
-- The unit-mode button switches between every unit and units explicitly marked as available (`متاحة`/`متاح`, or an availability flag when no status is recorded). A recorded status takes precedence over boolean flags; unknown statuses are excluded from the available-only view.
+- Projects open with available units only; the user can choose to show all units. Availability is explicit (`متاحة`/`متاح`, or an availability flag when no status is recorded). A recorded status takes precedence over boolean flags; unknown statuses are excluded from the available-only view.
 - The project picker, unit search, unit details, and confirmed local plan images work without a backend.
 - Unit details can share a plan image through the device share sheet when supported, or download it for manual attachment. The unit message is formatted as copy-ready icon-led rows, includes available unit facts and payment amounts, and labels missing local details rather than guessing.
 - A persistent button at the bottom of each unit's details dialog copies its available facts and complete payment breakdown as a formatted, emoji-led message.
