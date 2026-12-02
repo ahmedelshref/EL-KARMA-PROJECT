@@ -171,6 +171,7 @@ function parsedRowsToUnits(rows) {
         building: findHeaderIndex(headers, ["building", "المبنى", "عمارة"]),
         meterPrice: findHeaderIndex(headers, ["meter price", "السعر للمتر", "سعر المتر"]),
         price: findHeaderIndex(headers, ["total price", "سعر الوحدة", "السعر الاجمالي", "السعر الإجمالي", "اجمالي السعر"]),
+        status: findHeaderIndex(headers, ["status", "availability", "unit status", "الحالة", "حالة الوحدة", "حالة"]),
       };
       break;
     }
@@ -188,7 +189,7 @@ function parsedRowsToUnits(rows) {
     const meterPrice = columns.meterPrice >= 0 ? cleanNumber(row[columns.meterPrice]) : null;
     let price = columns.price >= 0 ? cleanNumber(row[columns.price]) : null;
     if ((!price || price <= 0) && area && meterPrice) price = area * meterPrice;
-    units.push({
+    const unit = {
       number: String(number).trim(),
       area,
       type: columns.type >= 0 ? String(row[columns.type] ?? "") : "",
@@ -197,7 +198,10 @@ function parsedRowsToUnits(rows) {
       floor: columns.floor >= 0 ? String(row[columns.floor] ?? "") : "",
       building: columns.building >= 0 ? String(row[columns.building] ?? "") : "",
       price,
-    });
+    };
+    const status = columns.status >= 0 ? String(row[columns.status] ?? "").trim() : "";
+    if (status) unit.status = status;
+    units.push(unit);
   }
   if (!units.length) throw new Error("ملف CSV لا يحتوي وحدات بمساحة صالحة.");
   return units;
@@ -237,6 +241,7 @@ async function parseWorkbookBuffer(buffer) {
           building: findHeaderIndex(headers, ["building", "المبنى", "عمارة"]),
           meterPrice: findHeaderIndex(headers, ["meter price", "السعر للمتر", "سعر المتر"]),
           price: findHeaderIndex(headers, ["total price", "سعر الوحدة", "السعر الاجمالي", "السعر الإجمالي", "اجمالي السعر"]),
+          status: findHeaderIndex(headers, ["status", "availability", "unit status", "الحالة", "حالة الوحدة", "حالة"]),
         };
         break;
       }
@@ -253,7 +258,7 @@ async function parseWorkbookBuffer(buffer) {
       let price = columns.price >= 0 ? cleanNumber(row[columns.price]) : null;
       if ((!price || price <= 0) && area && meterPrice) price = area * meterPrice;
 
-      units.push({
+      const unit = {
         number: String(number).trim(),
         area: area,
         type: columns.type >= 0 ? String(row[columns.type] ?? "") : "",
@@ -262,7 +267,10 @@ async function parseWorkbookBuffer(buffer) {
         floor: columns.floor >= 0 ? String(row[columns.floor] ?? "") : "",
         building: columns.building >= 0 ? String(row[columns.building] ?? "") : "",
         price,
-      });
+      };
+      const status = columns.status >= 0 ? String(row[columns.status] ?? "").trim() : "";
+      if (status) unit.status = status;
+      units.push(unit);
     }
   }
 

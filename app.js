@@ -570,6 +570,7 @@ const sheetShareStatus = document.querySelector("#sheet-share-status");
 let selectedProject = null;
 let activeUnit = null;
 let activePlanImagePath = null;
+let showAvailableOnly = false;
 const UNIT_PAGE_SIZE = 36;
 let unitRenderLimit = 0;
 let visibleUnitMatches = [];
@@ -914,9 +915,28 @@ function selectProject(project) {
 }
 
 function renderUnitModeControls() {
-  document.querySelector("#project-unit-count").textContent = formatNumber(selectedProject.units.length);
-  document.querySelector("#project-unit-count-label").textContent = "وحدة مسجلة";
-  document.querySelector("#units-heading").textContent = "كل وحدات المشروع";
+  const availableCount = selectedProject.units.filter(isUnitAvailable).length;
+  const unitCount = showAvailableOnly ? availableCount : selectedProject.units.length;
+  document.querySelector("#project-unit-count").textContent = formatNumber(unitCount);
+  document.querySelector("#project-unit-count-label").textContent =
+    showAvailableOnly ? "وحدة متاحة" : "وحدة مسجلة";
+  document.querySelector("#units-heading").textContent =
+    showAvailableOnly ? "الوحدات المتاحة فقط" : "كل وحدات المشروع";
+
+  const toggle = document.querySelector("#unit-availability-toggle");
+  toggle.setAttribute("aria-pressed", String(showAvailableOnly));
+  toggle.querySelector("span").textContent =
+    showAvailableOnly ? "عرض كل الوحدات" : "إظهار المتاح فقط";
+}
+
+function isUnitAvailable(unit) {
+  if (unit.isAvailable === true || unit.available === true) return true;
+  const status = String(unit.status ?? unit.availability ?? "")
+    .trim()
+    .toLocaleLowerCase("ar")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/[\s_-]+/g, "");
+  return ["available", "متاح", "متاحة", "متوفر", "متوفرة"].includes(status);
 }
 
 function createUnitCard(unit) {
@@ -1007,6 +1027,7 @@ function renderUnits(preserveVisibleCount = false) {
   const previousRenderLimit = unitRenderLimit;
   const query = document.querySelector("#unit-search").value.trim().toLocaleLowerCase("ar");
   const matches = selectedProject.units.filter((unit) => {
+    if (showAvailableOnly && !isUnitAvailable(unit)) return false;
     const searchable = [unit.number, unit.building, unit.type, unit.view, getEffectiveUnitFloor(unit), unit.area]
       .filter((value) => value !== undefined && value !== null)
       .join(" ")
@@ -1038,12 +1059,17 @@ function renderUnits(preserveVisibleCount = false) {
   grid.replaceChildren();
   visibleUnitMatches = matches;
   unitRenderLimit = 0;
+  const modeUnitCount = showAvailableOnly
+    ? selectedProject.units.filter(isUnitAvailable).length
+    : selectedProject.units.length;
   document.querySelector("#unit-results-count").textContent =
-    `${formatNumber(matches.length)} من ${formatNumber(selectedProject.units.length)} وحدة`;
+    `${formatNumber(matches.length)} من ${formatNumber(modeUnitCount)} وحدة`;
   if (matches.length === 0) {
     const empty = document.createElement("p");
     empty.className = "empty-results";
-    empty.textContent = "لا توجد وحدات مطابقة لبحثك.";
+    empty.textContent = showAvailableOnly && !query
+      ? "لا توجد وحدات حالتها «متاحة» مسجلة في بيانات هذا المشروع."
+      : "لا توجد وحدات مطابقة لبحثك.";
     grid.append(empty);
     return;
   }
@@ -1994,6 +2020,11 @@ async function loadProjectsFromServer() {
 }
 
 loadProjectsFromServer();
+document.querySelector("#unit-availability-toggle").addEventListener("click", () => {
+  showAvailableOnly = !showAvailableOnly;
+  renderUnitModeControls();
+  renderUnits();
+});
 document.querySelector("#unit-search").addEventListener("input", () => {
   clearTimeout(unitSearchTimer);
   unitSearchTimer = setTimeout(renderUnits, 100);

@@ -5,7 +5,7 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 ## Current preview
 
 - Open `index.html` directly, or serve this folder with a static HTTP server.
-- The default unit view and project summary show only units marked `متاحة`. The mode button switches to every unit and back.
+- The unit-mode button switches between every unit and units explicitly marked as available (`متاحة`/`متاح`, or an explicit `isAvailable`/`available` flag). Unknown statuses are excluded from the available-only view.
 - The project picker, unit search, unit details, and confirmed local plan images work without a backend.
 - Unit details can share a plan image through the device share sheet when supported, or download it for manual attachment. The unit message is formatted as copy-ready icon-led rows, includes available unit facts and payment amounts, and labels missing local details rather than guessing.
 - A persistent button at the bottom of each unit's details dialog copies its available facts and complete payment breakdown as a formatted, emoji-led message.
@@ -13,7 +13,7 @@ Standalone, lightweight project and unit directory for El Karma Group. This fold
 - The header uses a local El Karma mark. CSS entrance and hover animations stay subtle and respect the device's `prefers-reduced-motion` setting.
 - Six quiet background cards cycle through every project name; each card drops out before the next name enters, and the cycle stops when reduced motion is requested.
 - The unit grid uses one column up to 480px, two from 481–900px, three from 901–1199px, and four from 1200px. Unit details switch to a single column through 900px, and short landscape viewports use a compact landing layout.
-- `data.js` is a minified local snapshot refreshed from the latest project sources on 2026-12-01: 13 projects and 1522 units, including the fields available in each verified source.
+- `data.js` is a local snapshot of 13 projects and 1522 units. Availability is static, not live: prior statuses were restored from the 2026-11-30 snapshot, then updated from the supplied Solaria, Hijaz Hub, and Inter status lists. 119 units remain without a confirmed status (80 Karnak, 33 Embassy Point, and 6 unmatched Inter units) and are excluded from the available-only view.
 - The directory is not connected to the CRM or a live price-list API. Verify local prices and availability before using the information externally.
 
 ## Verification
@@ -73,4 +73,4 @@ Unit layouts keep their original aspect ratio and are classified from the image 
 - For permanent data storage across Render restarts/deploys, mount a Render persistent disk and set `DATA_FILE` to a path inside that disk, for example `/var/data/el-karma-data.json`.
 - The configured 1 GB Render disk requires a paid web service and limits the service to one instance; confirm the plan before deploying.
 - Render deploys from the repository root with `npm ci` and `npm start`. The persistent disk preserves admin edits across deploys; after the first initialization, new Git versions of `data.json` do not overwrite the saved disk data.
-- The admin panel can import a new project from `.xlsx`, `.xls`, `.csv`, or `.json`. Excel/CSV imports detect Arabic or English unit-number, area, type, view/floor, meter-price, and total-price columns. JSON imports accept a unit array or an object containing a `units` array.
+- The admin panel can import a new project from `.xlsx`, `.xls`, `.csv`, or `.json`. Excel/CSV imports detect Arabic or English unit-number, area, type, view/floor, meter-price, total-price, and status columns. JSON imports accept a unit array or an object containing a `units` array.
